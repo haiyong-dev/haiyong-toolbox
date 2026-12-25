@@ -20,12 +20,12 @@
   <tr>
     <td align="center"><b>首页总览</b></td>
     <td align="center"><b>照片圣诞树</b></td>
-    <td align="center"><b>图片加水印</b></td>
+    <td align="center"><b>我的</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/preview/home.png" alt="首页总览" width="230" /></td>
+    <td align="center"><img src="docs/preview/home.jpg" alt="首页总览" width="230" /></td>
     <td align="center"><img src="docs/preview/photo-tree.jpg" alt="照片圣诞树" width="230" /></td>
-    <td align="center"><img src="docs/preview/watermark.png" alt="图片加水印" width="230" /></td>
+    <td align="center"><img src="docs/preview/profile.jpg" alt="我的" width="230" /></td>
   </tr>
 </table>
 
