@@ -55,6 +55,10 @@
 - **🏠 海拥主页**：[https://haiyong.site/](https://haiyong.site/)
 - **🎮 海拥游戏大全**：[https://game.haiyong.site/](https://game.haiyong.site/)
 - **📝 海拥博客**：[https://blog.haiyong.site/](https://blog.haiyong.site/)
+- **🛠️ 海拥在线工具箱**：[https://tools.haiyong.site/](https://tools.haiyong.site/)
+- **🎬 海拥 3D 放映室**：[https://3d.haiyong.site/](https://3d.haiyong.site/)
+- **💻 海拥代码库**：[https://code.haiyong.site/](https://code.haiyong.site/)
+- **🧭 星海导航**：[https://xhnav.com/](https://xhnav.com/)
 
 ---
 
