@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">🆔 UUID v4</view><view class="result">{{result}}</view><button class="btn" bindtap="generate">重新生成</button><button class="btn secondary" bindtap="copy">复制</button></view></view>
+<back-home />

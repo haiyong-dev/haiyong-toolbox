@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🗓️ 日期间隔</view>
+    <picker mode="date" value="{{start}}" bindchange="setStart">
+      <view class="picker">开始日期：{{start}}</view>
+    </picker>
+    <picker mode="date" value="{{end}}" bindchange="setEnd">
+      <view class="picker">结束日期：{{end}}</view>
+    </picker>
+    <view class="result">相隔 {{diff}} 天</view>
+  </view>
+  <view class="card">
+    <view class="title">📅 日期加减推算</view>
+    <picker mode="date" value="{{base}}" bindchange="setBase">
+      <view class="picker">基准日期：{{base}}</view>
+    </picker>
+    <view class="seg-row">
+      <view class="seg-btn {{direction === 1 ? 'active' : ''}}" data-dir="1" bindtap="setDirection">＋ 往后推</view>
+      <view class="seg-btn {{direction === -1 ? 'active' : ''}}" data-dir="-1" bindtap="setDirection">－ 往前推</view>
+    </view>
+    <input class="input" type="number" value="{{daysInput}}" placeholder="输入天数" bindinput="setDays" />
+    <view class="result">目标日期：{{added}}</view>
+  </view>
+</view>
+<back-home />

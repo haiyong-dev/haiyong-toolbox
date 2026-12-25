@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- header -->
+  <view class="header">
+    <view class="header-icon">🎡</view>
+    <view class="header-title">自定义大转盘</view>
+    <view class="header-desc">点击下方按钮，让转盘帮你决定</view>
+  </view>
+
+  <!-- 转盘 -->
+  <view class="wheel-wrapper">
+    <view class="wheel" style="transform: rotate({{rotateDeg}}deg);transition: transform {{isSpinning ? '3s cubic-bezier(0.17,0.67,0.12,0.99)' : '0s'}};background: conic-gradient({{gradient}});"></view>
+
+    <view class="center-btn" bindtap="spinWheel">🎡</view>
+    <view class="pointer"></view>
+  </view>
+
+  <!-- 结果 -->
+  <view class="result-box" wx:if="{{result}}">
+    <text>本次结果：</text>
+    <text>{{result}}</text>
+  </view>
+
+  <!-- 控制 -->
+  <view class="list-header">
+    <text>📝 选项列表 ({{items.length}})</text>
+    <view class="list-actions">
+      <text bindtap="addItem">+ 添加</text>
+      <text bindtap="resetDefault">重置</text>
+    </view>
+  </view>
+
+  <scroll-view class="list-scroll" scroll-y>
+    <view class="list-item" wx:for="{{items}}" wx:key="index">
+      <view class="list-color" style="background: {{item.color}}"></view>
+      <text class="list-name">{{item.name}}</text>
+      <text class="list-delete" data-index="{{index}}" bindtap="deleteItem">删除</text>
+    </view>
+  </scroll-view>
+
+  <!-- 分享区 -->
+  <view class="bottom-card">
+    <view class="share-title">📤 分享你的转盘</view>
+    <view class="share-bar">
+      <button open-type="share" class="share-btn">立即分享</button>
+    </view>
+  </view>
+    <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 大转盘</text>
+</view>
+</view>
+
+<!-- 添加弹窗 -->
+<view class="modal-mask" wx:if="{{showAddModal}}" bindtap="hideAddModal">
+  <view class="modal-box" catchtap="preventClose">
+    <view class="modal-title">添加选项</view>
+    <input class="modal-input" placeholder="请输入名称" value="{{newItemName}}" bindinput="onItemInput" />
+    <view class="modal-btns">
+      <button bindtap="hideAddModal">取消</button>
+      <button bindtap="confirmAdd">添加</button>
+    </view>
+  </view>
+</view>
+
+<!-- 结果弹窗 -->
+<view class="result-mask" wx:if="{{showResultModal}}" bindtap="closeResult">
+  <view class="result-card" catchtap="preventClose">
+    <view class="result-title">🎉 抽奖结果 🎉</view>
+    <view class="result-name">{{result}}</view>
+    <view class="result-actions">
+      <button class="again" bindtap="spinWheel">再来一次</button>
+      <button class="close" bindtap="closeResult">关闭</button>
+    </view>
+  </view>
+
+</view>
+<back-home />

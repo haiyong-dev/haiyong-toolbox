@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 输入页面 -->
+  <view class="page {{showResult ? 'hidden' : ''}}">
+    <view class="header">
+      <text class="title">📅 退休年龄计算</text>
+    </view>
+
+    <view class="form-card">
+      <!-- 出生年月 -->
+      <view class="input-group">
+        <view class="label">🎂 出生年月</view>
+        <picker mode="date" fields="month" start="1940-01" end="2025-12" bindchange="onBirthChange">
+          <view class="picker-input">{{birthDate || '请选择'}}</view>
+        </picker>
+      </view>
+
+      <!-- 性别与身份 -->
+      <view class="input-group">
+        <view class="label">👤 性别与身份</view>
+        <picker mode="selector" range="{{genderOptions}}" bindchange="onGenderChange">
+          <view class="picker-input">{{genderOptions[genderIndex]}}</view>
+        </picker>
+      </view>
+
+      <!-- 第一次工作年月 -->
+      <view class="input-group">
+        <view class="label">💼 第一次工作年月</view>
+        <picker mode="date" fields="month" start="1960-01" end="2030-12" bindchange="onWorkChange">
+          <view class="picker-input">{{workDate || '请选择'}}</view>
+        </picker>
+      </view>
+
+      <view class="btn-calc" bindtap="calculateRetirement">开始计算</view>
+      <view class="error-tip" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+    </view>
+
+  </view>
+
+  <!-- 结果页面 -->
+  <view class="page {{showResult ? '' : 'hidden'}}">
+    <view class="result-header">
+      <text class="back-btn" bindtap="backToInput">← 返回</text>
+      <text class="result-title">退休年龄结果</text>
+    </view>
+
+    <!-- 结果卡片 -->
+    <view class="result-card">
+      <view class="result-label">📅 距离退休还有</view>
+      <view class="days-number">{{daysRemaining}}</view>
+      <view class="result-label">天</view>
+
+      <view class="progress-header">
+        <text class="progress-title">⏳ 上班进度：</text>
+        <text class="progress-percent">{{progressPercent}}%</text>
+      </view>
+
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}};"></view>
+      </view>
+      <view class="progress-labels">
+        <text>{{startWorkAge}}岁</text>
+        <text>{{maxFinalAge}}岁</text>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="detail-card">
+      <view class="detail-title">🎯 您的法定退休年龄</view>
+      <view class="big-age">{{finalAge}}岁</view>
+
+      <view class="detail-item">
+        <text class="detail-label">📅 退休日期</text>
+        <text class="detail-value">{{retirementDate}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">⏰ 延迟月数</text>
+        <text class="detail-value">{{delayMonths}} 个月</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">👤 性别</text>
+        <text class="detail-value">{{genderText}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">🎂 出生年月</text>
+        <text class="detail-value">{{birthDisplay}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">💼 工作年月</text>
+        <text class="detail-value">{{workDisplay}}</text>
+      </view>
+    </view>
+
+    <view class="btn-reset" bindtap="backToInput">重新计算</view>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>📖 依据：《关于实施渐进式延迟法定退休的决定》</text>
+  <text>海拥工具箱 · 退休年龄计算器</text>
+</view>
+</view>
+<back-home />

@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🔍 在线文本比对</view>
+    <view class="label">原始文本（A）</view>
+    <textarea class="textarea" value="{{leftText}}" bindinput="onLeft" placeholder="粘贴第一段文本（按行比对）" />
+    <view class="label">对比文本（B）</view>
+    <textarea class="textarea" value="{{rightText}}" bindinput="onRight" placeholder="粘贴第二段文本" />
+    <view class="row">
+      <button class="btn" bindtap="compare">开始比对</button>
+      <button class="btn ghost" bindtap="clear">清空</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{diffLines.length}}">
+    <view class="summary">{{summary}}</view>
+    <view class="diff-box">
+      <view wx:for="{{diffLines}}" wx:key="index" class="diff-line {{item.type}}">
+        <text class="ln">{{item.line}}</text>
+        <text class="txt">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+<back-home />

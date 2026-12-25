@@ -1,0 +1,242 @@
+.container {
+    padding: 30rpx 32rpx;
+    padding-bottom: 80rpx;
+    background: linear-gradient(180deg, #f0f4f8 0%, #e8edf2 100%);
+    min-height: 100vh;
+  }
+  
+  /* 头部 */
+  .header {
+    text-align: center;
+    margin-bottom: 40rpx;
+  }
+  .header-icon {
+    font-size: 80rpx;
+    margin-bottom: 16rpx;
+  }
+  .header-title {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #2d3436;
+    margin-bottom: 8rpx;
+  }
+  .header-desc {
+    font-size: 26rpx;
+    color: #636e72;
+  }
+  
+  /* 评分参考 */
+  .score-ref {
+    background: white;
+    border-radius: 28rpx;
+    padding: 24rpx 28rpx;
+    margin-bottom: 28rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+  }
+  .ref-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 16rpx;
+  }
+  .ref-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+  }
+  .ref-item {
+    flex: 1;
+    min-width: 140rpx;
+    background: #f8f9fa;
+    border-radius: 20rpx;
+    padding: 12rpx;
+    text-align: center;
+  }
+  .ref-tag {
+    font-size: 22rpx;
+    font-weight: 600;
+    display: block;
+  }
+  .ref-desc {
+    font-size: 26rpx;
+    font-weight: 500;
+    display: block;
+    margin-top: 6rpx;
+  }
+  .ref-item.poor .ref-tag { color: #dc3545; }
+  .ref-item.normal .ref-tag { color: #ffc107; }
+  .ref-item.good .ref-tag { color: #28a745; }
+  .ref-item.great .ref-tag { color: #ff7e5f; }
+  
+  /* 表单卡片 */
+  .form-card {
+    background: white;
+    border-radius: 32rpx;
+    padding: 28rpx;
+    margin-bottom: 28rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+  }
+  .form-group {
+    margin-bottom: 28rpx;
+  }
+  .label-row {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-bottom: 12rpx;
+  }
+  .label-icon {
+    font-size: 32rpx;
+  }
+  .label {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2d3436;
+  }
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f5f7fa;
+    border-radius: 20rpx;
+    padding: 0 20rpx;
+  }
+  .input {
+    flex: 1;
+    padding: 24rpx 0;
+    font-size: 28rpx;
+    background: transparent;
+  }
+  .input-unit {
+    font-size: 26rpx;
+    color: #636e72;
+  }
+  .note {
+    font-size: 22rpx;
+    color: #b2bec3;
+    display: block;
+    margin-top: 8rpx;
+  }
+  .picker-wrapper {
+    background: #f5f7fa;
+    border-radius: 20rpx;
+    padding: 24rpx 20rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28rpx;
+    color: #2d3436;
+  }
+  .picker-arrow {
+    font-size: 32rpx;
+    color: #b2bec3;
+  }
+  .switch-row {
+    display: flex;
+    gap: 16rpx;
+  }
+  .switch-option {
+    flex: 1;
+    text-align: center;
+    padding: 20rpx;
+    background: #f5f7fa;
+    border-radius: 20rpx;
+    font-size: 28rpx;
+    color: #636e72;
+    transition: all 0.2s;
+  }
+  .switch-option.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+  }
+  
+  /* 计算按钮 */
+  .btn-calc {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 60rpx;
+    padding: 28rpx;
+    text-align: center;
+    margin-bottom: 28rpx;
+    box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+  }
+  .btn-calc text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+  }
+  
+  /* 结果卡片 */
+  .result-card {
+    background: white;
+    border-radius: 32rpx;
+    padding: 40rpx 28rpx;
+    text-align: center;
+    margin-bottom: 28rpx;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  .result-card.show {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .result-icon {
+    font-size: 100rpx;
+    margin-bottom: 16rpx;
+  }
+  .result-score {
+    margin-bottom: 16rpx;
+  }
+  .score-label {
+    font-size: 26rpx;
+    color: #636e72;
+    display: block;
+  }
+  .score-value {
+    font-size: 72rpx;
+    font-weight: 800;
+    color: #2d3436;
+    display: block;
+  }
+  .result-feedback {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 16rpx;
+  }
+  .result-animation {
+    font-size: 28rpx;
+    color: #f39c12;
+    margin-top: 16rpx;
+  }
+  .result-share {
+    background: #f0f4f8;
+    border-radius: 60rpx;
+    padding: 20rpx;
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #667eea;
+  }
+  
+  /* 公式说明 */
+  .formula-card {
+    background: white;
+    border-radius: 28rpx;
+    padding: 28rpx;
+  }
+  .formula-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 16rpx;
+  }
+  .formula-note {
+    font-size: 24rpx;
+    color: #b2bec3;
+    text-align: center;
+    margin-top: 20rpx;
+  }
+  .footer-tip {
+    text-align: center;
+    padding: 30rpx 0 5rpx;
+    font-size: 24rpx;
+    color: #636e72;
+  }

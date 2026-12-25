@@ -1,0 +1,199 @@
+<view class="profile-root" style="background: {{theme.profileBg}};">
+  <view class="profile-hero" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero-kicker">PERSONAL ARCHIVE</view>
+    <view class="hero-title">我的摸鱼档案</view>
+
+    <!-- 用户大卡片 -->
+    <view class="user-bento" bindtap="showLoginModal" wx:if="{{!isLogin}}">
+      <view class="avatar-ring">👤</view>
+      <view class="user-meta">
+        <view class="user-name">点击登录</view>
+        <view class="user-sub">登录后跨设备同步打卡与时长</view>
+      </view>
+      <view class="user-cta">登录 ›</view>
+    </view>
+
+    <view class="user-bento logged" wx:else>
+      <view class="avatar-ring" bindtap="showLoginModal">
+        <image class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}" />
+        <text wx:else>{{userInfo.avatarEmoji || '🐟'}}</text>
+      </view>
+      <view class="user-meta">
+        <view class="user-name">{{userInfo.nickName || '摸鱼达人'}}</view>
+        <view class="user-sub">{{userLevel.title}} · {{userLevel.frame}}</view>
+      </view>
+      <button class="sign-capsule {{hasSignedToday ? 'signed' : ''}}" bindtap="doSign" disabled="{{hasSignedToday || isSigning}}">
+        {{hasSignedToday ? '✓ 已打卡' : '+ 签到'}}
+      </button>
+    </view>
+
+    <!-- 4项核心指标 Bento -->
+    <view class="stats-bento">
+      <view class="stat-tile">
+        <view class="stat-num">{{todayMinutes}}</view>
+        <view class="stat-lbl">今日(分)</view>
+      </view>
+      <view class="stat-tile">
+        <view class="stat-num">{{totalMinutes}}</view>
+        <view class="stat-lbl">累计(分)</view>
+      </view>
+      <view class="stat-tile">
+        <view class="stat-num">{{totalSignDays}}</view>
+        <view class="stat-lbl">总签到</view>
+      </view>
+      <view class="stat-tile dark-tile">
+        <view class="stat-num lime">{{continuousDays}}</view>
+        <view class="stat-lbl light">连签(天)</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部大圆角浅米白内容区 -->
+  <view class="profile-sheet">
+    <!-- 主题换肤卡片 -->
+    <view class="pop-card">
+      <view class="pop-card-header">
+        <text class="pop-card-title">🎨 主题皮肤</text>
+        <text class="pop-card-badge">{{theme.name}}</text>
+      </view>
+      <view class="theme-row">
+        <view
+          wx:for="{{themeList}}"
+          wx:key="id"
+          class="theme-chip {{theme.id === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectTheme"
+        >
+          <view class="theme-swatch" style="background: {{item.dot}};"></view>
+          <text class="theme-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 修炼等级进度卡片 -->
+    <view class="pop-card">
+      <view class="pop-card-header">
+        <text class="pop-card-title">🏆 {{userLevel.title}} Lv.{{userLevel.level}}</text>
+        <text class="pop-card-link" bindtap="showLevelRank">全部等级 ›</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{levelProgress}}%;"></view>
+      </view>
+      <view class="level-detail" wx:if="{{userLevel.level < 10}}">
+        <view class="next-line">下一级：{{nextLevelTitle}}（{{levelProgress}}%）</view>
+        <view class="cond-row">
+          <text class="cond-pill {{minutesStatus === '已满足' ? 'met' : ''}}">⏰ 时长：{{minutesStatus}}</text>
+          <text class="cond-pill {{signStatus === '已满足' ? 'met' : ''}}">📅 打卡：{{signStatus}}</text>
+        </view>
+      </view>
+      <view class="level-detail" wx:else>🎉 恭喜登顶最高等级 · 摸鱼老祖！</view>
+    </view>
+
+    <!-- 仿参考图第3屏的深色云端同步开关条 -->
+    <view class="sync-hero-card" bindtap="syncToCloud">
+      <view>
+        <view class="sync-hero-title">{{isSyncing ? '⏳ 正在与云端同步...' : (isLogin ? (lastSyncError ? '⚠️ 同步异常，点击重试' : '☁️ 云端同步已开启 (ID:' + userId + ')') : '☁️ 登录后开启云端同步')}}</view>
+        <view class="sync-hero-sub">{{lastSyncError ? lastSyncError : (lastSyncTime ? '上次同步：' + lastSyncTime + (pendingSyncCount ? ' · 待传 ' + pendingSyncCount + ' 项' : '') : '点击立即双向同步打卡与时长')}}</view>
+      </view>
+      <view class="sync-orb {{isSyncing ? 'spinning' : ''}}">{{isLogin ? '🔄' : '🔒'}}</view>
+    </view>
+
+    <!-- 常用菜单 -->
+    <view class="pop-card menu-list">
+      <view class="menu-row" bindtap="openVideoTool">
+        <view class="menu-left">
+          <text class="menu-ico">🎬</text>
+          <text class="menu-txt">视频提取去水印</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-tag">海拥视频</text>
+          <text>›</text>
+        </view>
+      </view>
+      <view class="menu-row" bindtap="goToHistory">
+        <view class="menu-left">
+          <text class="menu-ico">🍜</text>
+          <text class="menu-txt">今日吃什么历史</text>
+        </view>
+        <view class="menu-right">›</view>
+      </view>
+      <view class="menu-row" bindtap="showAbout">
+        <view class="menu-left">
+          <text class="menu-ico">ℹ️</text>
+          <text class="menu-txt">关于海拥工具箱</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-ver">v2.0</text>
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="logout-pill" bindtap="handleLogout" wx:if="{{isLogin}}">退出登录</view>
+  </view>
+</view>
+
+<!-- 等级排行弹窗 -->
+<view class="modal {{showLevelModal ? 'show' : ''}}" bindtap="hideLevelModal">
+  <view class="modal-content level-rank-modal" catchtap="preventClose">
+    <view class="modal-header">
+      <text class="modal-title">🏆 摸鱼等级排行</text>
+      <text class="modal-close-icon" bindtap="hideLevelModal">✕</text>
+    </view>
+    <scroll-view class="level-rank-list" scroll-y enhanced show-scrollbar="{{true}}">
+      <view class="rank-item {{userLevel.level >= item.level ? 'achieved' : ''}} {{userLevel.level === item.level ? 'current' : ''}}" wx:for="{{levelRankList}}" wx:key="level">
+        <view class="rank-level">Lv.{{item.level}}</view>
+        <view class="rank-info">
+          <view class="rank-title">{{item.title}}</view>
+          <view class="rank-frame">{{item.frame}}</view>
+        </view>
+        <view class="rank-req">
+          <view>⏱️ {{item.needMinutes}}分</view>
+          <view>📅 {{item.needSignDays}}天</view>
+        </view>
+        <view class="rank-status">{{userLevel.level >= item.level ? '✅' : '🔒'}}</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 登录弹窗（使用 wx:if 现用现挂载，解决安卓/开发者工具下 visibility:hidden 导致 open-type="chooseAvatar" 失效的问题） -->
+<view class="modal show" wx:if="{{showLoginModal}}">
+  <view class="modal-mask" bindtap="hideLoginModal"></view>
+  <view class="modal-content login-modal">
+    <view class="modal-title">{{isLogin ? '编辑个人资料' : '登录海拥工具箱'}}</view>
+    <button class="modal-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <view class="avatar-preview">
+        <image class="preview-img" src="{{tempAvatarUrl}}" mode="aspectFill" wx:if="{{tempAvatarUrl}}" />
+        <text class="preview-emoji" wx:else>{{tempAvatarEmoji || '🐟'}}</text>
+      </view>
+    </button>
+    <view class="avatar-action-row">
+      <button class="avatar-sub-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">微信头像</button>
+      <button class="avatar-sub-btn secondary" bindtap="chooseAlbumAvatar">从相册选图</button>
+    </view>
+    <view class="preset-avatar-row">
+      <view
+        wx:for="{{presetAvatars}}"
+        wx:key="*this"
+        class="preset-avatar-item {{!tempAvatarUrl && tempAvatarEmoji === item ? 'active' : ''}}"
+        data-emoji="{{item}}"
+        bindtap="selectPresetAvatar"
+      >{{item}}</view>
+    </view>
+    <view class="modal-nickname">
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        bindinput="onNicknameChange"
+        bindblur="onNicknameChange"
+        bindchange="onNicknameChange"
+        value="{{tempNickName}}"
+      />
+      <view class="nickname-hint">💡 点击输入框可自动填充微信昵称</view>
+    </view>
+    <button class="modal-confirm-btn" bindtap="confirmLogin">{{isLogin ? '保存资料' : '完成登录'}}</button>
+    <button class="modal-cancel-btn" bindtap="hideLoginModal">暂不登录</button>
+  </view>
+</view>

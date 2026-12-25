@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">🏷️ 折扣计算</view><input class="input" type="digit" value="{{price}}" placeholder="原价（元）" bindinput="setPrice"/><input class="input" type="digit" value="{{discount}}" placeholder="折扣，如 8.5 表示 8.5 折" bindinput="setDiscount"/><button class="btn" bindtap="calc">计算</button><button class="btn secondary" bindtap="clearRecent">清空最近结果</button><view class="result">{{result}}</view></view></view>
+<back-home />

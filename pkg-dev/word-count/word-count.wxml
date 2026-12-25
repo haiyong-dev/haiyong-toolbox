@@ -1,0 +1,85 @@
+<!-- pages/word-count/word-count.wxml -->
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">在线字数统计工具</text>
+    <text class="desc">输入文本，自动统计字数和字符</text>
+  </view>
+
+  <!-- 工具栏 -->
+  <view class="toolbar">
+    <button class="tool-btn" bindtap="trimWhitespace">清除首尾空白</button>
+    <button class="tool-btn" bindtap="removeAllWhitespace">清除全部空白</button>
+    <button class="tool-btn" bindtap="removeLineBreaks">清除换行符</button>
+    <button class="tool-btn btn-danger" bindtap="clearContent">清空内容</button>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-label">输入要统计字数的文本：</view>
+    <textarea 
+      class="input-textarea"
+      value="{{text}}"
+      bindinput="onTextInput"
+      placeholder="输入文本..."
+      auto-height
+      maxlength="-1"
+    />
+  </view>
+
+  <!-- 统计结果 -->
+  <view class="result-card">
+    <view class="result-header">
+      <text class="result-title">统计结果</text>
+      <button class="copy-result-btn" bindtap="copyStats">复制结果</button>
+    </view>
+    
+    <view class="result-table">
+      <view class="result-row">
+        <text class="result-label">总字符数：</text>
+        <text class="result-value">{{stats.totalChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">总字符数(不含空白)：</text>
+        <text class="result-value">{{stats.totalCharsNoBlank}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">空白字符数：</text>
+        <text class="result-value">{{stats.blankChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">中文字符数：</text>
+        <text class="result-value">{{stats.chineseChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">英文字符数：</text>
+        <text class="result-value">{{stats.englishChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">标点符号数：</text>
+        <text class="result-value">{{stats.punctuationChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">其它字符数：</text>
+        <text class="result-value">{{stats.otherChars}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">中英文单词数：</text>
+        <text class="result-value">{{stats.wordsCount}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">非中文单词数：</text>
+        <text class="result-value">{{stats.nonChineseWords}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">内容行数：</text>
+        <text class="result-value">{{stats.linesCount}}</text>
+      </view>
+    </view>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 字数统计</text>
+</view>
+</view>
+<back-home />

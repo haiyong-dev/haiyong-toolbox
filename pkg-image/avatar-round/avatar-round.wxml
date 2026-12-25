@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🙂 圆角头像</view>
+    <button class="btn" bindtap="choose">{{imagePath ? '重新选择图片' : '选择图片'}}</button>
+    <block wx:if="{{imagePath && !hasResult}}">
+      <view class="label">已选原图预览</view>
+      <image class="preview-img" src="{{imagePath}}" mode="widthFix" />
+    </block>
+    <picker range="{{types}}" value="{{typeIndex}}" bindchange="setType">
+      <view class="picker">样式：{{types[typeIndex]}}</view>
+    </picker>
+    <button class="btn secondary" bindtap="generate">生成头像</button>
+    <block wx:if="{{hasResult}}">
+      <view class="label">生成结果预览</view>
+      <image class="preview-img" src="{{resultPath}}" mode="widthFix" />
+    </block>
+    <button class="btn" bindtap="save">保存到相册</button>
+  </view>
+  <canvas class="canvas-box" canvas-id="imgCanvas" style="width:300px;height:300px"></canvas>
+</view>
+<back-home />

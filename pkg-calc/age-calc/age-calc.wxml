@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">🎂 年龄计算</view><picker mode="date" value="{{birthday}}" end="{{today}}" bindchange="setBirthday"><view class="picker">出生日期：{{birthday}}</view></picker><view class="result">周岁：{{age}} 岁\n已经生活：{{days}} 天</view></view></view>
+<back-home />

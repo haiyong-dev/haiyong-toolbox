@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">{ } JSON 格式化</view><textarea class="textarea" placeholder="输入 JSON 文本" value="{{input}}" bindinput="setInput"/><view class="row"><button class="btn" data-space="2" bindtap="convert">格式化</button><button class="btn" data-space="0" bindtap="convert">压缩</button></view><view class="hint">{{error}}</view><textarea class="textarea" value="{{result}}" disabled/><button class="btn secondary" bindtap="copy">复制结果</button></view></view>
+<back-home />

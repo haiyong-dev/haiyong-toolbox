@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-icon">🏖️</view>
+    <view class="header-title">假期倒计时</view>
+    <view class="header-desc">距离放假还有多少天？</view>
+  </view>
+
+  <!-- 当前最近假期卡片 -->
+  <view class="next-holiday-card" bindtap="refreshCountdown">
+    <view class="card-label">📅 下一个假期</view>
+    <view class="holiday-name">{{nextHoliday.name || '暂无假期'}}</view>
+    <view class="countdown-number">{{nextHoliday.days}}</view>
+    <view class="countdown-unit">天后放假</view>
+    <view class="refresh-tip">点击刷新 ↻</view>
+  </view>
+
+<!-- 未来6个月假期列表 -->
+<view class="section-title">
+  <text>📆 未来6个月假期</text>
+  <view class="header-actions">
+    <text class="reset-btn" bindtap="resetAllHolidays">↺ 重置法定假期</text>
+    <text class="add-holiday-btn" bindtap="showAddModal">+ 自定义</text>
+  </view>
+</view>
+
+<view class="holiday-list">
+  <view class="holiday-item" wx:for="{{upcomingHolidays}}" wx:key="id">
+    <view class="holiday-info">
+      <view class="holiday-name-sm">
+        {{item.name}}
+        <text class="custom-badge" wx:if="{{item.isCustom}}">自定义</text>
+        <text class="custom-badge legal-badge" wx:if="{{!item.isCustom}}">法定</text>
+      </view>
+      <view class="holiday-date">{{item.date}}</view>
+    </view>
+    <view class="holiday-days">
+      <view class="days-number {{item.status}}">{{item.days}}</view>
+      <view class="days-label">天后</view>
+    </view>
+    <!-- 删除按钮 -->
+    <view class="holiday-delete" catchtap="deleteHoliday" data-id="{{item.id}}" data-is-custom="{{item.isCustom}}">
+      <text>🗑️</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 自定义假期提示 -->
+  <view class="info-tip" wx:if="{{customHolidays.length > 0}}">
+    <text>✨ 已添加 {{customHolidays.length}} 个自定义假期，上滑可删除</text>
+  </view>
+
+  <!-- 添加假期弹窗 -->
+  <view class="modal {{showAddModal ? 'show' : ''}}" bindtap="hideAddModal">
+    <view class="modal-content add-modal" catchtap="preventClose">
+      <view class="modal-icon">📅</view>
+      <view class="modal-title">添加自定义假期</view>
+      
+      <view class="modal-input-group">
+        <text class="input-label">假期名称</text>
+        <input class="modal-input" placeholder="例如：公司年假" bindinput="onNameInput" value="{{newHolidayName}}" />
+      </view>
+      
+      <view class="modal-input-group">
+        <text class="input-label">假期日期</text>
+        <picker mode="date" start="{{todayDate}}" bindchange="onDateChange">
+          <view class="date-picker">{{newHolidayDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+      
+      <button class="modal-confirm-btn" bindtap="addCustomHoliday">添加</button>
+      <button class="modal-cancel-btn" bindtap="hideAddModal">取消</button>
+    </view>
+  </view>
+    <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>海拥工具箱 · 假期倒计时</text>
+  </view>
+</view>
+<back-home />

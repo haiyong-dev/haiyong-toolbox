@@ -1,0 +1,285 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #2c2c2c 0%, #1a1a1a 100%);
+  padding: 30rpx 32rpx;
+  padding-bottom: 60rpx;
+}
+
+/* 头部 */
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+.header-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+.header-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 8rpx;
+}
+.header-desc {
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+/* 功德区域 */
+.merit-section {
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  border-radius: 48rpx;
+  padding: 40rpx;
+  text-align: center;
+  margin-bottom: 40rpx;
+  box-shadow: 0 16rpx 40rpx rgba(255,215,0,0.3);
+}
+.merit-label {
+  font-size: 28rpx;
+  color: rgba(0,0,0,0.6);
+  margin-bottom: 16rpx;
+}
+.merit-value {
+  font-size: 80rpx;
+  font-weight: 800;
+  color: #2c2c2c;
+}
+
+/* 木鱼 */
+.muyu-box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+.muyu-img {
+  width: 400rpx;
+  height: 400rpx;
+  transition: transform 0.1s ease;
+}
+.muyu-img.shake {
+  transform: scale(0.95);
+}
+.hit-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hit-plus {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 10rpx rgba(255,215,0,0.5);
+  animation: fadeUp 0.5s ease-out forwards;
+}
+@keyframes fadeUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80rpx);
+  }
+}
+
+/* 统计区域 */
+.stats-box {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.1);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 30rpx;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-label {
+  font-size: 24rpx;
+  color: #aaa;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffd700;
+}
+
+/* 控制区域 */
+.control-section {
+  margin-bottom: 30rpx;
+}
+.control-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.ctrl-btn {
+  flex: 1;
+  background: rgba(255,215,0,0.2);
+  border: 2rpx solid #ffd700;
+  border-radius: 60rpx;
+  padding: 24rpx;
+  text-align: center;
+}
+.ctrl-btn text {
+  font-size: 28rpx;
+  color: #ffd700;
+  font-weight: 500;
+}
+
+/* 频率设置 */
+.speed-section {
+  background: rgba(255,215,0,0.1);
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+.speed-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+.speed-label text:first-child {
+  font-size: 26rpx;
+  color: #ddd;
+}
+.speed-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffd700;
+}
+.speed-slider {
+  width: 100%;
+  margin: 16rpx 0;
+}
+.speed-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+/* 开关区域 */
+.switch-section {
+  background: rgba(255,255,255,0.05);
+  border-radius: 28rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.switch-label {
+  display: flex;
+  flex-direction: column;
+}
+.switch-label text:first-child {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ddd;
+  margin-bottom: 8rpx;
+}
+.switch-desc {
+  font-size: 22rpx;
+  color: #aaa;
+}
+
+/* 禅语区域 */
+.quote-section {
+  background: rgba(255,255,255,0.05);
+  border-radius: 28rpx;
+  padding: 24rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffd700;  /* 改为金色 */
+  margin-bottom: 20rpx;
+}
+.quote-box {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  position: relative;
+}
+.quote-text {
+  font-size: 28rpx;
+  color: #ccc;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20rpx;
+}
+.quote-refresh {
+  text-align: right;
+  font-size: 24rpx;
+  color: #ffd700;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  width: 80%;
+  background: #2c2c2c;
+  border-radius: 32rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 20rpx;
+}
+.modal-desc {
+  font-size: 28rpx;
+  color: #ddd;
+  margin-bottom: 12rpx;
+}
+.modal-desc-small {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-bottom: 32rpx;
+}
+.modal-btns {
+  display: flex;
+  gap: 24rpx;
+}
+.modal-btn {
+  flex: 1;
+  border-radius: 60rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+.modal-btn.cancel {
+  background: #444;
+  color: #ddd;
+}
+.modal-btn.confirm {
+  background: #ffd700;
+  color: #2c2c2c;
+  font-weight: 600;
+}
+.footer-tip {
+  text-align: center;
+  padding: 30rpx 0 5rpx;
+  font-size: 24rpx;
+  color: #bbb;
+}

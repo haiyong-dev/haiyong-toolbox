@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🔒 MD5 / SHA 哈希加密</view>
+    <textarea class="textarea" value="{{input}}" bindinput="onInput" placeholder="输入需要计算摘要的文本（纯本地运算，不上传）" />
+    <view class="switch-row">
+      <text>输出大写字母</text>
+      <switch checked="{{upper}}" bindchange="toggleUpper" />
+    </view>
+    <button class="btn" bindtap="compute">计算摘要</button>
+  </view>
+
+  <view class="card" wx:if="{{md5Val}}">
+    <view class="label">MD5 (32位)</view>
+    <view class="result light" data-val="{{md5Val}}" bindtap="copy">{{md5Val}}</view>
+    <view class="label">SHA-1</view>
+    <view class="result light" data-val="{{sha1Val}}" bindtap="copy">{{sha1Val}}</view>
+    <view class="label">SHA-256</view>
+    <view class="result light" data-val="{{sha256Val}}" bindtap="copy">{{sha256Val}}</view>
+    <view class="hint">💡 点击任意哈希结果即可一键复制</view>
+  </view>
+</view>
+<back-home />

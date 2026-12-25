@@ -1,0 +1,93 @@
+@import "../../pages/tool-common.wxss";
+
+.preview-card {
+  text-align: center;
+}
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.privacy-tag {
+  background: #E8F9D4;
+  color: #2B7A0B;
+  font-size: 21rpx;
+  font-weight: 700;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+}
+.canvas-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20rpx 0;
+  background: #FAF8F5;
+  border-radius: 28rpx;
+}
+.qr-canvas {
+  display: block;
+  box-shadow: 0 10rpx 28rpx rgba(22, 22, 34, 0.1);
+  border-radius: 24rpx;
+}
+.preview-hint {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #8E8E9E;
+}
+.text-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 23rpx;
+  color: #8E8E9E;
+}
+.clear-link {
+  color: #FF6B2C;
+  font-weight: 700;
+}
+.tpl-scroll {
+  white-space: nowrap;
+  margin-bottom: 14rpx;
+}
+.tpl-list {
+  display: flex;
+  gap: 12rpx;
+}
+.tpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: #EFECE6;
+  color: #161622;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.tpl-chip.active {
+  background: #161622;
+  color: #C4F320;
+}
+.tpl-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+}
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+.swatch {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(22, 22, 34, 0.12);
+}
+.swatch.active {
+  border-color: #FF6B2C;
+  transform: scale(1.12);
+  box-shadow: 0 4rpx 14rpx rgba(255, 107, 44, 0.35);
+}

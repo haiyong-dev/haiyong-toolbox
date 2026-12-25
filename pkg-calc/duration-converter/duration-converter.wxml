@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">⌛ 时长换算</view><input class="input" type="digit" value="{{value}}" placeholder="输入数值" bindinput="setValue"/><picker range="{{units}}" value="{{unitIndex}}" bindchange="setUnit"><view class="picker">单位：{{units[unitIndex]}}</view></picker><button class="btn" bindtap="calc">换算</button><button class="btn secondary" bindtap="clearRecent">清空最近结果</button><view class="result">{{result}}</view></view></view>
+<back-home />

@@ -1,0 +1,119 @@
+.container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff5e6 0%, #ffe8d4 100%);
+    padding: 30rpx 32rpx;
+    padding-bottom: 60rpx;
+  }
+  
+  /* 头部 */
+  .header {
+    text-align: center;
+    margin-bottom: 50rpx;
+  }
+  .header-icon {
+    font-size: 80rpx;
+    margin-bottom: 16rpx;
+  }
+  .header-title {
+    font-size: 48rpx;
+    font-weight: 700;
+    color: #e03a3a;
+    margin-bottom: 8rpx;
+  }
+  .header-desc {
+    font-size: 26rpx;
+    color: #c0a080;
+  }
+  
+  /* 文案卡片 */
+  .text-card {
+    background: white;
+    border-radius: 32rpx;
+    padding: 48rpx 32rpx;
+    margin-bottom: 40rpx;
+    box-shadow: 0 16rpx 40rpx rgba(0,0,0,0.08);
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .text-card.shake {
+    animation: shake 0.3s ease-in-out;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8rpx); }
+    75% { transform: translateX(8rpx); }
+  }
+  .card-badge {
+    position: absolute;
+    top: -16rpx;
+    left: 32rpx;
+    background: linear-gradient(135deg, #e03a3a, #c0392b);
+    color: white;
+    font-size: 22rpx;
+    padding: 6rpx 20rpx;
+    border-radius: 30rpx;
+  }
+  .card-text {
+    font-size: 30rpx;
+    line-height: 1.6;
+    color: #2d3436;
+    word-break: break-all;
+    white-space: pre-wrap;
+    min-height: 200rpx;
+  }
+  
+  /* 按钮组 */
+  .btn-group {
+    display: flex;
+    gap: 24rpx;
+    margin-bottom: 40rpx;
+  }
+  .btn-random {
+    flex: 1;
+    background: linear-gradient(135deg, #e03a3a, #c0392b);
+    border-radius: 60rpx;
+    padding: 24rpx;
+    text-align: center;
+    box-shadow: 0 8rpx 20rpx rgba(224, 58, 58, 0.3);
+  }
+  .btn-random text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+  }
+  .btn-copy {
+    flex: 1;
+    background: rgba(255,255,255,0.9);
+    border: 2rpx solid #e03a3a;
+    border-radius: 60rpx;
+    padding: 24rpx;
+    text-align: center;
+  }
+  .btn-copy text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #e03a3a;
+  }
+  
+  /* 提示信息 */
+  .info-tip {
+    text-align: center;
+    padding: 24rpx;
+    background: rgba(224, 58, 58, 0.1);
+    border-radius: 60rpx;
+  }
+  .info-tip text {
+    font-size: 26rpx;
+    color: #e03a3a;
+  }
+
+  .footer-tip {
+    position: fixed;
+    bottom: 50rpx;           /* 距离手机底部50rpx */
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24rpx;
+    color: #e03a3a;
+    background-color: transparent;
+  }

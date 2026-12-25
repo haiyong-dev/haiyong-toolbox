@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🎲 自定义摇骰子</view>
+    <view class="label">选择骰子数量</view>
+    <view class="seg-row">
+      <view
+        wx:for="{{counts}}"
+        wx:key="*this"
+        class="seg-btn {{count === item ? 'active' : ''}}"
+        data-count="{{item}}"
+        bindtap="setCount"
+      >{{item}}颗</view>
+    </view>
+
+    <view class="dice-stage">
+      <view class="dice-box {{rolling ? 'shake' : ''}}" wx:for="{{dices}}" wx:key="index">
+        <text class="dice-face">{{item.icon}}</text>
+        <text class="dice-num">{{item.num}} 点</text>
+      </view>
+    </view>
+
+    <view class="result">总点数：{{total}} 点</view>
+    <button class="btn secondary" bindtap="roll">{{rolling ? '🎲 摇晃中...' : '🎲 立即摇一摇'}}</button>
+  </view>
+
+  <view class="card" wx:if="{{history.length}}">
+    <view class="label">最近摇骰记录</view>
+    <view class="hist-line" wx:for="{{history}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>
+<back-home />

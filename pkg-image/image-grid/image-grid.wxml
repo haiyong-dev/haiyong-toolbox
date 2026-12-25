@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🔳 九宫格切图</view>
+    <button class="btn" bindtap="choose">{{imagePath ? '重新选择图片' : '选择图片'}}</button>
+    <block wx:if="{{imagePath && !pieces.length}}">
+      <view class="label">已选原图预览</view>
+      <image class="preview-img" src="{{imagePath}}" mode="widthFix" />
+    </block>
+    <button class="btn secondary" bindtap="generate">生成九宫格</button>
+    <view class="result">{{infoText}}</view>
+    <view class="grid-preview" wx:if="{{pieces.length}}">
+      <image wx:for="{{pieces}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewPiece" data-index="{{index}}" />
+    </view>
+    <button class="btn" bindtap="saveAll">依次保存 9 张</button>
+  </view>
+  <canvas class="canvas-box" canvas-id="imgCanvas" style="width:300px;height:300px"></canvas>
+</view>
+<back-home />

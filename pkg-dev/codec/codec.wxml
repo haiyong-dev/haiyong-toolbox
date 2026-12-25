@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🧬 综合编解码工具</view>
+    <view class="seg-row">
+      <view
+        wx:for="{{modes}}"
+        wx:key="id"
+        class="seg-btn {{mode === item.id ? 'active' : ''}}"
+        data-mode="{{item.id}}"
+        bindtap="setMode"
+      >{{item.name}}</view>
+    </view>
+    <textarea class="textarea" value="{{input}}" bindinput="onInput" placeholder="输入待编码或待解码文本" />
+    <view class="row">
+      <button class="btn" bindtap="runEncode">编码</button>
+      <button class="btn secondary" bindtap="runDecode">解码</button>
+    </view>
+    <button class="btn ghost" wx:if="{{mode === 'base64'}}" bindtap="imageToBase64">🖼️ 选图片转 Base64</button>
+    <view class="label" wx:if="{{output}}">输出结果</view>
+    <textarea class="textarea" wx:if="{{output}}" value="{{output}}" disabled />
+    <button class="btn accent" wx:if="{{output}}" bindtap="copy">复制结果</button>
+  </view>
+</view>
+<back-home />

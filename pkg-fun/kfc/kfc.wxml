@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 头部装饰 -->
+  <view class="header">
+    <view class="header-icon">🍟</view>
+    <view class="header-title">疯狂星期四</view>
+    <view class="header-desc">今天你 V 我 50 了吗？</view>
+  </view>
+
+  <!-- 文案卡片 -->
+  <view class="text-card {{isAnimating ? 'shake' : ''}}">
+    <view class="card-badge">🍗 今日文案 🍟</view>
+    <view class="card-text">{{currentText || '点击下方按钮获取文案'}}</view>
+  </view>
+
+  <!-- 操作按钮组 -->
+  <view class="btn-group">
+    <view class="btn-random" bindtap="getRandomText">
+      <text>🎲 随机一句</text>
+    </view>
+    <view class="btn-copy" bindtap="copyText">
+      <text>📋 复制文案</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="info-tip">
+    <text>💡 每周四，记得 V 我 50</text>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 疯狂星期四</text>
+</view>
+</view>
+<back-home />

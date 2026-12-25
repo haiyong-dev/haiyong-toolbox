@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="title">✍️ 手写签名 / 涂鸦画板</view>
+    <view class="color-row">
+      <view
+        wx:for="{{colors}}"
+        wx:key="*this"
+        class="dot {{color === item ? 'active' : ''}}"
+        style="background: {{item}};"
+        data-color="{{item}}"
+        bindtap="setColor"
+      ></view>
+    </view>
+    <view class="label">画笔粗细：{{lineWidth}}px</view>
+    <slider min="2" max="16" value="{{lineWidth}}" activeColor="#161622" bindchange="setLineWidth" />
+
+    <canvas
+      canvas-id="signCanvas"
+      class="board"
+      disable-scroll="true"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+    ></canvas>
+
+    <view class="row">
+      <button class="btn ghost" bindtap="clearBoard">清空画板</button>
+      <button class="btn secondary" bindtap="saveBoard">保存到相册</button>
+    </view>
+  </view>
+</view>
+<back-home />

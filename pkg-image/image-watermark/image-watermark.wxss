@@ -1,0 +1,36 @@
+@import "../../pages/tool-common.wxss";
+
+.quick-scroll {
+  white-space: nowrap;
+  margin-bottom: 12rpx;
+}
+.quick-list {
+  display: flex;
+  gap: 10rpx;
+}
+.quick-chip {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: #EFECE6;
+  color: #4A4A5C;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  margin-bottom: 12rpx;
+}
+.swatch {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(22, 22, 34, 0.14);
+}
+.swatch.active {
+  border-color: #FF6B2C;
+  transform: scale(1.12);
+  box-shadow: 0 4rpx 14rpx rgba(255, 107, 44, 0.35);
+}

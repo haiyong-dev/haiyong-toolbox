@@ -1,0 +1,4 @@
+const life=require('../life-tool')
+const share=require('../../utils/tool-share')
+const id='discountCalc'
+Page(Object.assign({data:{price:'',discount:'',result:'请输入原价和折扣'},onLoad(){const d=life.load(id);if(d)this.setData(d)},setPrice(e){this.setData({price:e.detail.value})},setDiscount(e){this.setData({discount:e.detail.value})},calc(){const price=life.num(this.data.price),discount=life.num(this.data.discount);if(!(price>0)||!(discount>=0)){life.showInvalid();return}const pay=price*discount/10,save=price-pay,result=`到手价：${life.money(pay)} 元\n优惠：${life.money(save)} 元`;this.setData({result});life.save(id,{price:this.data.price,discount:this.data.discount,result})},clearRecent(){life.clear(id);this.setData({price:'',discount:'',result:'请输入原价和折扣'})}},share('折扣计算','/pkg-calc/discount-calc/discount-calc')))

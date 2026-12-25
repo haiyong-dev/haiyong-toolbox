@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-icon">🪵</view>
+    <view class="header-title">电子木鱼</view>
+    <view class="header-desc">敲电子木鱼，见机械佛祖，得赛博真经</view>
+  </view>
+
+  <!-- 功德显示 -->
+  <view class="merit-section">
+    <view class="merit-label">📿 功德</view>
+    <view class="merit-value">{{merit}}</view>
+  </view>
+
+  <!-- 木鱼图片 -->
+  <view class="muyu-box" bindtap="hitMuyu">
+    <image class="muyu-img {{isAnimating ? 'shake' : ''}}" src="https://game.haiyong.site/muyu/img/muyv.webp" mode="aspectFit"></image>
+    <view class="hit-effect" wx:if="{{showHitEffect}}">
+      <text class="hit-plus">+1</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats-box">
+    <view class="stat-item">
+      <text class="stat-label">今日敲击</text>
+      <text class="stat-value">{{todayCount}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">累计功德</text>
+      <text class="stat-value">{{totalMerit}}</text>
+    </view>
+  </view>
+
+  <!-- 控制区域 -->
+  <view class="control-section">
+    <view class="control-row">
+      <view class="ctrl-btn" bindtap="toggleAuto">
+        <text>{{isAuto ? '⏸️ 停止自动' : '⚡ 自动积功德'}}</text>
+      </view>
+      <view class="ctrl-btn" bindtap="resetMerit">
+        <text>🔄 重置功德</text>
+      </view>
+    </view>
+
+    <!-- 自动敲击频率设置 -->
+    <view class="speed-section" wx:if="{{isAuto}}">
+      <view class="speed-label">
+        <text>⚡ 敲击频率</text>
+        <text class="speed-value">{{speedText}}</text>
+      </view>
+      <slider 
+        class="speed-slider" 
+        min="0" 
+        max="9" 
+        step="1" 
+        value="{{speedIndex}}" 
+        bindchange="onSpeedChange"
+        activeColor="#ffd700"
+        backgroundColor="#444"
+        block-size="20"
+      />
+      <view class="speed-marks">
+        <text>🐢 5秒</text>
+        <text>⏰</text>
+        <text>⚡</text>
+        <text>🔥</text>
+        <text>💨 0.1秒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 震动开关 -->
+  <view class="switch-section">
+    <view class="switch-label">
+      <text>📳 敲击震动</text>
+      <text class="switch-desc">敲木鱼时手机震动反馈</text>
+    </view>
+    <switch checked="{{vibrationEnabled}}" bindchange="toggleVibration" color="#ffd700"/>
+  </view>
+
+  <!-- 快捷语录 -->
+  <view class="quote-section">
+    <view class="section-title">📝 随机禅语</view>
+    <view class="quote-box">
+      <text class="quote-text">{{currentQuote}}</text>
+      <view class="quote-refresh" bindtap="refreshQuote">
+        <text>🔄 换一句</text>
+      </view>
+    </view>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 电子木鱼</text>
+</view>
+</view>
+
+<!-- 自动敲击弹窗 -->
+<view class="modal-mask" wx:if="{{showAutoModal}}" bindtap="hideAutoModal">
+  <view class="modal-box" catchtap="preventClose">
+    <view class="modal-title">⚡ 自动积功德</view>
+    <view class="modal-desc">确定要开启自动敲击吗？</view>
+    <view class="modal-desc-small">可在设置中调整敲击频率</view>
+    <view class="modal-btns">
+      <button class="modal-btn cancel" bindtap="stopAuto">取消</button>
+      <button class="modal-btn confirm" bindtap="startAuto">开启</button>
+    </view>
+  </view>
+</view>
+<back-home />

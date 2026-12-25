@@ -1,0 +1,93 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-icon">👨‍👩‍👧‍👦</view>
+    <view class="header-title">亲戚关系计算器</view>
+    <view class="header-desc">走亲访友，不再叫错人</view>
+  </view>
+
+  <!-- 性别选择 -->
+  <view class="gender-card">
+    <view class="gender-label">👤 我的性别</view>
+    <view class="gender-switch">
+      <view class="gender-option {{myGender === 1 ? 'active' : ''}}" bindtap="onGenderChange" data-value="1">👨 男</view>
+      <view class="gender-option {{myGender === 0 ? 'active' : ''}}" bindtap="onGenderChange" data-value="0">👩 女</view>
+    </view>
+  </view>
+
+  <!-- 计算器主体 -->
+  <view class="calculator-card">
+    <!-- 关系链显示 -->
+    <view class="relation-chain">
+      <view class="chain-label">📋 关系链</view>
+      <view class="chain-content">{{relationChain || '请点击下方按钮'}}</view>
+    </view>
+
+<!-- 结果区域 -->
+<view class="result-box">
+  <view class="result-mode" wx:if="{{isExchangeMode}}">🔄 互换模式（对方叫我）</view>
+  <view class="result-mode normal-mode" wx:else>📌 正常模式（我称呼对方）</view>
+  <view class="result-text">{{resultCall}}</view>
+</view>
+
+    <!-- 按钮区域 -->
+    <view class="btn-grid">
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="爸爸">爸爸</view>
+        <view class="btn" bindtap="addRelation" data-value="哥哥">哥哥</view>
+        <view class="btn" bindtap="addRelation" data-value="弟弟">弟弟</view>
+        <view class="btn" bindtap="addRelation" data-value="儿子">儿子</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="妈妈">妈妈</view>
+        <view class="btn" bindtap="addRelation" data-value="姐姐">姐姐</view>
+        <view class="btn" bindtap="addRelation" data-value="妹妹">妹妹</view>
+        <view class="btn" bindtap="addRelation" data-value="女儿">女儿</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="老公">老公</view>
+        <view class="btn" bindtap="addRelation" data-value="老婆">老婆</view>
+        <view class="btn" bindtap="addRelation" data-value="爷爷">爷爷</view>
+        <view class="btn" bindtap="addRelation" data-value="奶奶">奶奶</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="外公">外公</view>
+        <view class="btn" bindtap="addRelation" data-value="外婆">外婆</view>
+        <view class="btn" bindtap="addRelation" data-value="叔叔">叔叔</view>
+        <view class="btn" bindtap="addRelation" data-value="阿姨">阿姨</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="舅舅">舅舅</view>
+        <view class="btn" bindtap="addRelation" data-value="姑姑">姑姑</view>
+        <view class="btn" bindtap="addRelation" data-value="侄子">侄子</view>
+        <view class="btn" bindtap="addRelation" data-value="侄女">侄女</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn" bindtap="addRelation" data-value="外甥">外甥</view>
+        <view class="btn" bindtap="addRelation" data-value="外甥女">外甥女</view>
+        <view class="btn" bindtap="addRelation" data-value="堂哥">堂哥</view>
+        <view class="btn" bindtap="addRelation" data-value="表哥">表哥</view>
+      </view>
+      <view class="btn-row">
+        <view class="btn back-btn" bindtap="backRelation">← 后退</view>
+        <view class="btn clear-btn" bindtap="clearRelation">清空</view>
+        <view class="btn exchange-btn" bindtap="exchangeRelation">⇄ 互换</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 说明区域 -->
+  <view class="info-card">
+    <view class="info-title">💡 使用说明</view>
+    <view class="info-content">
+      <text>• 点击上方按钮组合关系链，例如：爸爸 + 爸爸 = 爷爷</text>
+      <text>• 先选择自己的性别，影响称呼结果</text>
+      <text>• 「互换」按钮可计算对方对我的称呼，可多次点击</text>
+    </view>
+  </view>
+    <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 亲戚关系计算器</text>
+</view>
+</view>
+<back-home />

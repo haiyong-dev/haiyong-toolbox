@@ -1,0 +1,191 @@
+<view class="page-root" style="background: {{theme.heroBg}};">
+  <!-- 顶部沉浸式波普 Bento 看板 -->
+  <view class="hero-stage" style="padding-top: {{statusBarHeight}}px;">
+    <view class="hero-top-bar">
+      <view>
+        <view class="hero-date" style="color: {{theme.heroSubText}};">{{todayDateLabel}}</view>
+        <view class="hero-headline" style="color: {{theme.heroText}};">海拥工具箱</view>
+      </view>
+      <view class="hero-top-actions">
+        <view class="icon-circle-btn" bindtap="switchTheme" title="换肤">🎨</view>
+        <view class="icon-circle-btn" bindtap="showProfile" title="档案">🐟</view>
+      </view>
+    </view>
+
+    <!-- 超大粗体数字焦点（仿咕嘟喝水主视觉） -->
+    <view class="hero-metric-block">
+      <view class="hero-big-num" style="color: {{theme.heroText}};">
+        {{todayMinutes}}<text class="hero-big-unit">min</text>
+      </view>
+      <view class="hero-sub-pill">
+        <text>🧠 累计 {{totalMinutes}} 分钟 · 🏖️ 距周末 {{weekendDays === 0 ? '就是今天' : weekendDays + '天'}}</text>
+      </view>
+    </view>
+
+    <!-- 非对称 Bento：左侧双微倾斜卡片 + 右侧立体能量柱 -->
+    <view class="bento-board">
+      <view class="bento-left">
+        <!-- 卡片 1：下班倒计时 -->
+        <view class="tilt-card cream-card tilt-left" style="background: {{theme.cardBg}};" bindtap="goToOffwork">
+          <view class="card-kicker">🏃 下班倒计时</view>
+          <view class="card-big-val">{{offworkCountdown}}</view>
+          <view class="card-sub">点击自定义下班时间 ›</view>
+        </view>
+
+        <!-- 卡片 2：连续打卡深色卡片 -->
+        <view class="tilt-card dark-card tilt-right">
+          <view class="card-kicker dark-kicker">🔥 连续打卡</view>
+          <view class="dark-card-row">
+            <view>
+              <view class="card-big-val dark-val">{{continuousDays}} 天</view>
+              <view class="card-sub dark-sub">累计 {{totalSignDays}} 天</view>
+            </view>
+            <button
+              class="pop-sign-btn {{hasSignedToday ? 'signed' : ''}}"
+              style="{{hasSignedToday ? '' : 'background:' + theme.accentBg + ';color:' + theme.accentText + ';'}}"
+              bindtap="doSign"
+              disabled="{{hasSignedToday || isSigning}}"
+            >
+              {{hasSignedToday ? '✓ 已打卡' : '+ 签到'}}
+            </button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 右侧：3D 立体摸鱼能量柱 -->
+      <view class="bento-right" bindtap="showProfile">
+        <view class="gauge-ticks">
+          <text class="gauge-badge">60m</text>
+          <text class="gauge-tick">45m</text>
+          <text class="gauge-tick">30m</text>
+          <text class="gauge-tick">15m</text>
+        </view>
+        <view class="gauge-tube" style="background: {{theme.gaugeTrack}};">
+          <view class="gauge-shine"></view>
+          <view
+            class="gauge-fill"
+            style="height: {{focusPercent}}%; background: linear-gradient(180deg, {{theme.gaugeFillTop}} 0%, {{theme.gaugeFillBottom}} 100%);"
+          >
+            <view class="gauge-cap"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 海拥视频去水印撞色快捷卡 -->
+    <view class="video-bento" bindtap="openFeaturedVideoTool">
+      <view class="video-bento-left">
+        <view class="video-icon-box">🎬</view>
+        <view class="video-text-box">
+          <view class="video-title-row">
+            <text class="video-title">视频提取去水印</text>
+            <text class="video-tag">海拥视频</text>
+          </view>
+          <view class="video-desc">短视频高清无水印提取保存 · 一键直达</view>
+        </view>
+      </view>
+      <view class="video-cta">去提取 ›</view>
+    </view>
+  </view>
+
+  <!-- 底部大圆角暖米白工具探索区 -->
+  <view class="toolbox-sheet">
+    <!-- 我的收藏 -->
+    <view class="shortcut-section" wx:if="{{favoriteTools.length}}">
+      <view class="shortcut-title">⭐ 我的收藏</view>
+      <scroll-view class="shortcut-scroll" scroll-x>
+        <view class="shortcut-list">
+          <view class="shortcut-pill" wx:for="{{favoriteTools}}" wx:key="id" bindtap="onToolTap" data-id="{{item.id}}" data-name="{{item.name}}">
+            <text>{{item.icon}}</text><text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 最近使用 -->
+    <view class="shortcut-section" wx:if="{{recentTools.length}}">
+      <view class="shortcut-title">🕘 最近使用</view>
+      <scroll-view class="shortcut-scroll" scroll-x>
+        <view class="shortcut-list">
+          <view class="shortcut-pill" wx:for="{{recentTools}}" wx:key="id" bindtap="onToolTap" data-id="{{item.id}}" data-name="{{item.name}}">
+            <text>{{item.icon}}</text><text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 工具区标题与排序 -->
+    <view class="section-header">
+      <view class="section-title-group">
+        <text class="section-title">🛠️ 全部工具</text>
+        <text class="section-count">{{filteredTools.length}}</text>
+      </view>
+      <view class="sort-pill" bindtap="toggleSortMode">{{sortByHot ? '🔥 按热门' : '🆕 按上新'}}</view>
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜工具：去水印、计算器、时间戳、MD5..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+      <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</view>
+    </view>
+
+    <!-- 分类胶囊 -->
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category-list">
+        <view
+          wx:for="{{categories}}"
+          wx:key="*this"
+          data-category="{{item}}"
+          bindtap="onCategoryTap"
+          class="category-pill {{activeCategory === item ? 'active' : ''}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- 3列 Bento 工具网格 -->
+    <view class="tools-grid">
+      <view
+        class="tool-card {{item.isMiniProgram ? 'tool-card-accent' : ''}}"
+        wx:for="{{filteredTools}}"
+        wx:key="id"
+        bindtap="onToolTap"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <view class="tool-badge {{item.badge === '新' ? 'badge-new' : ''}}" wx:if="{{item.badge}}">{{item.badge}}</view>
+        <view class="fav-star" catchtap="toggleFavorite" data-id="{{item.id}}">{{item.favorite ? '★' : '☆'}}</view>
+        <view class="tool-icon">{{item.icon}}</view>
+        <view class="tool-name">{{item.name}}</view>
+        <view class="tool-meta" wx:if="{{item.visitCount}}">{{item.visitCount}} 次使用</view>
+        <view class="tool-meta" wx:elif="{{item.isMiniProgram}}">小程序直达</view>
+        <view class="tool-meta" wx:else>{{item.category}}</view>
+      </view>
+    </view>
+
+    <view class="empty-tools" wx:if="{{filteredTools.length === 0}}">
+      <view>没有找到相关工具</view>
+      <view class="empty-reset" bindtap="clearSearch">重置筛选</view>
+    </view>
+
+    <view class="footer-tip">海拥工具箱 v2.0 · 潮流高效全能百宝箱</view>
+  </view>
+</view>
+
+<!-- 档案弹窗 -->
+<view class="modal {{showModal ? 'show' : ''}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="preventClose">
+    <view class="modal-icon">{{modalIcon}}</view>
+    <view class="modal-title">{{modalTitle}}</view>
+    <view class="modal-desc">{{modalDesc}}</view>
+    <view class="modal-btn-row">
+      <button class="modal-btn secondary" bindtap="goToProfileTab">前往我的</button>
+      <button class="modal-btn" bindtap="hideModal">知道了</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <view class="title">✂️ 图片裁剪</view>
+    <button class="btn" bindtap="choose">{{imagePath ? '重新选择图片' : '选择图片'}}</button>
+    <block wx:if="{{imagePath && !hasResult}}">
+      <view class="label">已选原图预览</view>
+      <image class="preview-img" src="{{imagePath}}" mode="widthFix" />
+    </block>
+    <picker range="{{ratios}}" value="{{ratioIndex}}" bindchange="setRatio">
+      <view class="picker">裁剪比例：{{ratios[ratioIndex]}}</view>
+    </picker>
+    <button class="btn secondary" bindtap="generate">居中裁剪</button>
+    <view class="result">{{infoText}}</view>
+    <image wx:if="{{hasResult}}" class="preview-img" src="{{resultPath}}" mode="widthFix" />
+    <button class="btn" bindtap="save">保存到相册</button>
+  </view>
+  <canvas class="canvas-box" canvas-id="imgCanvas" style="width:{{canvasWidth}}px;height:{{canvasHeight}}px"></canvas>
+</view>
+<back-home />

@@ -1,0 +1,171 @@
+<view class="container">
+  <!-- 实时预览区 -->
+  <view class="card preview-card">
+    <view class="preview-header">
+      <view class="title" style="margin-bottom:0;">▦ 二维码美化工作室</view>
+      <view class="privacy-tag">✓ 本地离线生成</view>
+    </view>
+
+    <view class="canvas-stage" bindtap="previewImage">
+      <canvas
+        class="qr-canvas"
+        canvas-id="qrCanvas"
+        style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+      ></canvas>
+    </view>
+    <view class="preview-hint">{{hint}}</view>
+
+    <view class="row" style="margin-top: 16rpx;">
+      <button class="btn ghost" bindtap="previewImage">🔍 预览大图</button>
+      <button class="btn secondary" bindtap="save">💾 保存高清图</button>
+    </view>
+  </view>
+
+  <!-- 内容输入（文本/网址、Wi-Fi、电子名片） -->
+  <view class="card">
+    <view class="seg-row">
+      <view class="seg-btn {{mode === 'text' ? 'active' : ''}}" data-mode="text" bindtap="setMode">📝 文本/网址</view>
+      <view class="seg-btn {{mode === 'wifi' ? 'active' : ''}}" data-mode="wifi" bindtap="setMode">📶 Wi-Fi</view>
+      <view class="seg-btn {{mode === 'vcard' ? 'active' : ''}}" data-mode="vcard" bindtap="setMode">👤 名片</view>
+    </view>
+
+    <block wx:if="{{mode === 'text'}}">
+      <textarea
+        class="textarea"
+        maxlength="1000"
+        value="{{text}}"
+        data-key="text"
+        bindinput="onFieldInput"
+        placeholder="输入文字或粘贴网址链接，上方实时生成二维码"
+      />
+      <view class="text-meta">
+        <text>{{text.length}} / 1000 字</text>
+        <text class="clear-link" bindtap="clearText">清空内容</text>
+      </view>
+    </block>
+
+    <block wx:elif="{{mode === 'wifi'}}">
+      <input class="input" value="{{wifiSsid}}" data-key="wifiSsid" bindinput="onFieldInput" placeholder="Wi-Fi 名称（SSID）" />
+      <picker range="{{wifiSecurityOptions}}" value="{{wifiSecurityIndex}}" bindchange="onWifiSecurity">
+        <view class="picker">加密方式：{{wifiSecurityOptions[wifiSecurityIndex]}}</view>
+      </picker>
+      <input wx:if="{{wifiSecurityIndex !== 2}}" class="input" value="{{wifiPassword}}" data-key="wifiPassword" bindinput="onFieldInput" placeholder="输入 Wi-Fi 密码" />
+    </block>
+
+    <block wx:else>
+      <input class="input" value="{{cardName}}" data-key="cardName" bindinput="onFieldInput" placeholder="姓名（如：海拥）" />
+      <input class="input" type="number" value="{{cardPhone}}" data-key="cardPhone" bindinput="onFieldInput" placeholder="手机号码" />
+      <input class="input" value="{{cardOrg}}" data-key="cardOrg" bindinput="onFieldInput" placeholder="公司 / 职位（选填）" />
+      <input class="input" value="{{cardEmail}}" data-key="cardEmail" bindinput="onFieldInput" placeholder="邮箱（选填）" />
+    </block>
+  </view>
+
+  <!-- 草料风一键美化模板 -->
+  <view class="card">
+    <view class="label" style="margin-top:0;">✨ 一键美化模板</view>
+    <scroll-view scroll-x class="tpl-scroll">
+      <view class="tpl-list">
+        <view
+          wx:for="{{templates}}"
+          wx:key="id"
+          class="tpl-chip {{activeTemplate === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="applyTemplate"
+        >
+          <view class="tpl-dot" style="background: {{item.fgColor}};"></view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="label">码点形状</view>
+    <view class="seg-row">
+      <view
+        wx:for="{{dotStyles}}"
+        wx:key="id"
+        class="seg-btn {{dotStyle === item.id ? 'active' : ''}}"
+        data-style="{{item.id}}"
+        bindtap="setDotStyle"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="label">定位码眼样式</view>
+    <view class="seg-row">
+      <view
+        wx:for="{{eyeStyles}}"
+        wx:key="id"
+        class="seg-btn {{eyeStyle === item.id ? 'active' : ''}}"
+        data-style="{{item.id}}"
+        bindtap="setEyeStyle"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="label">码点前景色</view>
+    <view class="swatch-row">
+      <view
+        wx:for="{{fgSwatches}}"
+        wx:key="*this"
+        class="swatch {{fgColor === item ? 'active' : ''}}"
+        style="background: {{item}};"
+        data-color="{{item}}"
+        bindtap="setFgColor"
+      ></view>
+    </view>
+
+    <view class="label">定位码眼撞色</view>
+    <view class="swatch-row">
+      <view
+        wx:for="{{fgSwatches}}"
+        wx:key="*this"
+        class="swatch {{eyeColor === item ? 'active' : ''}}"
+        style="background: {{item}};"
+        data-color="{{item}}"
+        bindtap="setEyeColor"
+      ></view>
+    </view>
+
+    <view class="label">背景色</view>
+    <view class="seg-row">
+      <view
+        wx:for="{{bgSwatches}}"
+        wx:key="color"
+        class="seg-btn {{bgColor === item.color ? 'active' : ''}}"
+        data-color="{{item.color}}"
+        bindtap="setBgColor"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="switch-row">
+      <text>开启渐变色效果</text>
+      <switch checked="{{useGradient}}" color="#FF6B2C" bindchange="toggleGradient" />
+    </view>
+  </view>
+
+  <!-- 中心 Logo & 底部引导框 & 导出参数 -->
+  <view class="card">
+    <view class="label" style="margin-top:0;">🖼️ 中心 Logo / 徽章</view>
+    <view class="seg-row">
+      <view class="seg-btn {{logoMode === 'none' ? 'active' : ''}}" data-mode="none" bindtap="setLogoMode">无 Logo</view>
+      <view class="seg-btn {{logoMode === 'text' ? 'active' : ''}}" data-mode="text" bindtap="setLogoMode">文字徽章</view>
+      <view class="seg-btn {{logoMode === 'image' ? 'active' : ''}}" data-mode="image" bindtap="setLogoMode">相册图片</view>
+    </view>
+    <input wx:if="{{logoMode === 'text'}}" class="input" maxlength="2" value="{{logoText}}" data-key="logoText" bindinput="onFieldInput" placeholder="输入1~2个汉字（如：海拥）" />
+    <button wx:if="{{logoMode === 'image'}}" class="btn ghost" bindtap="chooseLogo">重新选择中心 Logo 图片</button>
+
+    <view class="switch-row">
+      <text>开启底部扫码引导相框</text>
+      <switch checked="{{showFrame}}" color="#FF6B2C" bindchange="toggleFrame" />
+    </view>
+    <input wx:if="{{showFrame}}" class="input" maxlength="16" value="{{frameText}}" data-key="frameText" bindinput="onFieldInput" placeholder="底部引导文案（如：微信扫一扫）" />
+
+    <view class="row" style="margin-top: 12rpx;">
+      <picker range="{{exportSizes}}" value="{{exportSizeIndex}}" bindchange="onSizeChange">
+        <view class="picker">分辨率：{{exportSizes[exportSizeIndex]}}</view>
+      </picker>
+      <picker range="{{levels}}" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="picker">容错：{{levels[levelIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+</view>
+<back-home />

@@ -1,0 +1,2 @@
+const toolShare=require('../../utils/tool-share')
+Page(Object.assign({data:{input:'',result:'',removeEmpty:true},setInput(e){this.setData({input:e.detail.value})},toggle(e){this.setData({removeEmpty:e.detail.value})},dedupe(){let lines=this.data.input.split(/\r?\n/);if(this.data.removeEmpty)lines=lines.filter(line=>line.trim());this.setData({result:[...new Set(lines)].join('\n')})},copy(){wx.setClipboardData({data:this.data.result})}},toolShare('文本去重','/pkg-dev/text-dedupe/text-dedupe')))

@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">ℹ️ 图片尺寸信息</view><button class="btn" bindtap="choose">选择图片</button><image wx:if="{{imagePath}}" class="preview-img" src="{{imagePath}}" mode="widthFix"/><view class="result">{{result}}</view><button class="btn secondary" bindtap="copy">复制信息</button></view></view>
+<back-home />

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="title">⏱️ 当前实时时间戳</view>
+    <view class="result">时间：{{nowStr}}
+秒级：{{nowSec}}
+毫秒：{{nowMs}}</view>
+    <view class="row">
+      <button class="btn" data-val="{{nowSec}}" bindtap="copyNow">复制秒级</button>
+      <button class="btn secondary" data-val="{{nowMs}}" bindtap="copyNow">复制毫秒</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">时间戳 → 日期</view>
+    <view class="seg-row">
+      <view class="seg-btn {{tsUnit === 's' ? 'active' : ''}}" data-unit="s" bindtap="setUnit">秒 (10位)</view>
+      <view class="seg-btn {{tsUnit === 'ms' ? 'active' : ''}}" data-unit="ms" bindtap="setUnit">毫秒 (13位)</view>
+    </view>
+    <input class="input" type="number" value="{{tsInput}}" bindinput="setTsInput" placeholder="输入时间戳" />
+    <button class="btn" bindtap="tsToDate">转换为日期</button>
+    <view class="result light" wx:if="{{tsResult}}">{{tsResult}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">日期 → 时间戳</view>
+    <input class="input" value="{{dateInput}}" bindinput="setDateInput" placeholder="YYYY-MM-DD HH:mm:ss" />
+    <button class="btn secondary" bindtap="dateToTs">转换为时间戳</button>
+    <view class="result light" wx:if="{{dateResult}}">{{dateResult}}</view>
+  </view>
+</view>
+<back-home />

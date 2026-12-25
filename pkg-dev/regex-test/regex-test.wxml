@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🧩 正则表达式测试</view>
+    <view class="seg-row">
+      <view class="seg-btn" wx:for="{{templates}}" wx:key="name" data-pattern="{{item.pattern}}" bindtap="useTemplate">{{item.name}}</view>
+    </view>
+    <view class="label">正则表达式</view>
+    <input class="input" value="{{pattern}}" bindinput="onPattern" placeholder="输入正则表达式" />
+    <view class="label">修饰符（如 g / gi / gm）</view>
+    <input class="input" value="{{flags}}" bindinput="onFlags" placeholder="g" />
+    <view class="label">待匹配文本</view>
+    <textarea class="textarea" value="{{sample}}" bindinput="onSample" placeholder="输入需要测试的文本" />
+    <view class="hint" style="color:#E74C3C" wx:if="{{error}}">{{error}}</view>
+    <view class="result" wx:if="{{!error}}">共匹配 {{matches.length}} 项{{matches.length ? '：\n' + matches.join('\n') : ''}}</view>
+    <button class="btn accent" wx:if="{{matches.length}}" bindtap="copyMatches">复制匹配结果</button>
+  </view>
+</view>
+<back-home />

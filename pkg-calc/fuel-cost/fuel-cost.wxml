@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">⛽ 油耗计算</view><input class="input" type="digit" value="{{distance}}" placeholder="行驶里程（公里）" bindinput="setDistance"/><input class="input" type="digit" value="{{fuel}}" placeholder="加油量（升）" bindinput="setFuel"/><input class="input" type="digit" value="{{price}}" placeholder="油价（元/升）" bindinput="setPrice"/><button class="btn" bindtap="calc">计算</button><button class="btn secondary" bindtap="clearRecent">清空最近结果</button><view class="result">{{result}}</view></view></view>
+<back-home />

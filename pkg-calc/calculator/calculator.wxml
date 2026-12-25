@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="calc-screen">
+    <view class="calc-expr">{{expr || '0'}}</view>
+    <view class="calc-val" bindtap="copyResult">{{display}}</view>
+  </view>
+
+  <view class="sci-row">
+    <view class="sci-btn" data-fn="sqrt" bindtap="applyFunc">√x</view>
+    <view class="sci-btn" data-fn="sq" bindtap="applyFunc">x²</view>
+    <view class="sci-btn" data-fn="inv" bindtap="applyFunc">1/x</view>
+    <view class="sci-btn" data-fn="sin" bindtap="applyFunc">sin°</view>
+    <view class="sci-btn" data-fn="cos" bindtap="applyFunc">cos°</view>
+    <view class="sci-btn" data-val="π" bindtap="tapKey">π</view>
+  </view>
+
+  <view class="pad-grid">
+    <view class="key ghost" bindtap="clearAll">AC</view>
+    <view class="key ghost" bindtap="backspace">⌫</view>
+    <view class="key ghost" data-val="(" bindtap="tapKey">(</view>
+    <view class="key ghost" data-val=")" bindtap="tapKey">)</view>
+
+    <view class="key" data-val="7" bindtap="tapKey">7</view>
+    <view class="key" data-val="8" bindtap="tapKey">8</view>
+    <view class="key" data-val="9" bindtap="tapKey">9</view>
+    <view class="key op" data-val="÷" bindtap="tapKey">÷</view>
+
+    <view class="key" data-val="4" bindtap="tapKey">4</view>
+    <view class="key" data-val="5" bindtap="tapKey">5</view>
+    <view class="key" data-val="6" bindtap="tapKey">6</view>
+    <view class="key op" data-val="×" bindtap="tapKey">×</view>
+
+    <view class="key" data-val="1" bindtap="tapKey">1</view>
+    <view class="key" data-val="2" bindtap="tapKey">2</view>
+    <view class="key" data-val="3" bindtap="tapKey">3</view>
+    <view class="key op" data-val="-" bindtap="tapKey">−</view>
+
+    <view class="key" data-val="0" bindtap="tapKey">0</view>
+    <view class="key" data-val="." bindtap="tapKey">.</view>
+    <view class="key" data-val="%" bindtap="tapKey">%</view>
+    <view class="key op" data-val="+" bindtap="tapKey">+</view>
+  </view>
+
+  <button class="btn accent" bindtap="calculate">＝ 计算结果</button>
+
+  <view class="card history-card" wx:if="{{history.length}}">
+    <view class="label">最近计算</view>
+    <view class="hist-item" wx:for="{{history}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>
+<back-home />

@@ -1,0 +1,4 @@
+<view class="back-home-pill" bindtap="goHome">
+  <text class="bh-icon">🏠</text>
+  <text class="bh-text">首页</text>
+</view>

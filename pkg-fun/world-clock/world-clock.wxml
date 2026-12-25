@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🌍 世界各城市实时时间</view>
+    <view class="clock-list">
+      <view class="clock-row {{item.isDay ? 'day' : 'night'}}" wx:for="{{clocks}}" wx:key="name">
+        <view class="clock-left">
+          <view class="clock-city">{{item.icon}} {{item.name}}</view>
+          <view class="clock-sub">{{item.region}} · {{item.date}} · {{item.diffLabel}}</view>
+        </view>
+        <view class="clock-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+<back-home />

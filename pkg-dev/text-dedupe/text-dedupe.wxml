@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">📋 文本去重</view><textarea class="textarea" placeholder="每行一条文本" bindinput="setInput"/><view class="switch-row">移除空行<switch checked="{{removeEmpty}}" bindchange="toggle"/></view><button class="btn" bindtap="dedupe">按行去重</button><textarea class="textarea" value="{{result}}" disabled/><button class="btn secondary" bindtap="copy">复制结果</button></view></view>
+<back-home />

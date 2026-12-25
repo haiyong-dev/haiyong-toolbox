@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 选图与预览卡片 -->
+  <view class="card">
+    <view class="title">💧 图片加水印工作室</view>
+    <button class="btn" bindtap="choose">{{imagePath ? '重新选择图片' : '📷 选择图片'}}</button>
+
+    <block wx:if="{{hasResult}}">
+      <view class="label">水印结果预览（点击查看大图）</view>
+      <image class="preview-img" src="{{resultPath}}" mode="widthFix" bindtap="previewResult" />
+    </block>
+    <block wx:elif="{{imagePath}}">
+      <view class="label">已选原图预览</view>
+      <image class="preview-img" src="{{imagePath}}" mode="widthFix" />
+    </block>
+  </view>
+
+  <!-- 水印样式设置 -->
+  <view class="card">
+    <view class="label" style="margin-top:0;">水印排版模式</view>
+    <view class="seg-row">
+      <view class="seg-btn {{mode === 'tile' ? 'active' : ''}}" data-mode="tile" bindtap="setMode">✨ 斜向满屏平铺</view>
+      <view class="seg-btn {{mode === 'single' ? 'active' : ''}}" data-mode="single" bindtap="setMode">📍 单点定位</view>
+    </view>
+
+    <view class="label">水印文字</view>
+    <input class="input" value="{{text}}" placeholder="输入防盗水印文字" bindinput="setText" />
+    <scroll-view scroll-x class="quick-scroll">
+      <view class="quick-list">
+        <view class="quick-chip" wx:for="{{quickTexts}}" wx:key="*this" data-text="{{item}}" bindtap="useQuickText">{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="label">文字颜色</view>
+    <view class="swatch-row">
+      <view
+        wx:for="{{colorOptions}}"
+        wx:key="value"
+        class="swatch {{color === item.value ? 'active' : ''}}"
+        style="background: {{item.value}};"
+        data-color="{{item.value}}"
+        bindtap="setColor"
+      ></view>
+    </view>
+
+    <view class="label">字号大小：{{fontSize}} px</view>
+    <slider min="12" max="48" value="{{fontSize}}" activeColor="#161622" bindchanging="setFontSize" bindchange="setFontSize" />
+
+    <view class="label">透明度：{{opacity}}%</view>
+    <slider min="10" max="95" value="{{opacity}}" activeColor="#161622" bindchanging="setOpacity" bindchange="setOpacity" />
+
+    <view class="label">倾斜角度：{{angle}}°</view>
+    <slider min="-60" max="60" value="{{angle}}" activeColor="#FF6B2C" bindchanging="setAngle" bindchange="setAngle" />
+
+    <block wx:if="{{mode === 'tile'}}">
+      <view class="label">左右间距：{{gapX}} px</view>
+      <slider min="60" max="240" value="{{gapX}}" activeColor="#161622" bindchanging="setGapX" bindchange="setGapX" />
+
+      <view class="label">上下间距：{{gapY}} px</view>
+      <slider min="40" max="200" value="{{gapY}}" activeColor="#161622" bindchanging="setGapY" bindchange="setGapY" />
+
+      <view class="switch-row">
+        <text>交错砖墙排布（更防盗美观）</text>
+        <switch checked="{{stagger}}" color="#FF6B2C" bindchange="toggleStagger" />
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="label">水印位置</view>
+      <picker range="{{positions}}" value="{{positionIndex}}" bindchange="setPosition">
+        <view class="picker">位置：{{positions[positionIndex]}}</view>
+      </picker>
+    </block>
+
+    <view class="switch-row">
+      <text>文字描边阴影（浅色图更清晰）</text>
+      <switch checked="{{shadow}}" color="#FF6B2C" bindchange="toggleShadow" />
+    </view>
+
+    <view class="row" style="margin-top: 12rpx;">
+      <button class="btn secondary" bindtap="generate">✨ 生成水印图</button>
+      <button class="btn" bindtap="save">💾 保存相册</button>
+    </view>
+  </view>
+
+  <canvas class="canvas-box" canvas-id="imgCanvas" style="width:{{canvasWidth}}px;height:{{canvasHeight}}px"></canvas>
+</view>
+<back-home />

@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">👥 AA 分账</view><input class="input" type="digit" value="{{amount}}" placeholder="总金额（元）" bindinput="setAmount"/><input class="input" type="number" value="{{people}}" placeholder="人数" bindinput="setPeople"/><input class="input" type="digit" value="{{extra}}" placeholder="服务费/小费（可选）" bindinput="setExtra"/><button class="btn" bindtap="calc">计算</button><button class="btn secondary" bindtap="clearRecent">清空最近结果</button><view class="result">{{result}}</view></view></view>
+<back-home />

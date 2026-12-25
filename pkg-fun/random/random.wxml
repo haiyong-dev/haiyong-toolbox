@@ -1,0 +1,136 @@
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="title-section">
+    <text class="title">🎲 随机数生成器</text>
+    <text class="subtitle">自定义区间，支持不重复随机数</text>
+  </view>
+
+  <!-- 结果显示区域 -->
+  <view class="result-card">
+    <view class="result-display">
+      <text class="result-number">{{resultText || '点击生成'}}</text>
+    </view>
+    
+    <!-- 按钮组 -->
+    <view class="action-buttons">
+      <button class="btn btn-generate" bindtap="generateOnce">🎲 直接生成</button>
+      <button class="btn btn-auto {{isAutoRunning ? 'btn-stop' : 'btn-start'}}" bindtap="toggleAuto">
+        {{isAutoRunning ? '⏹️ 停止计时' : '▶️ 开始计时'}}
+      </button>
+      <button class="btn btn-copy" bindtap="copyResult">📋 复制结果</button>
+    </view>
+  </view>
+
+  <!-- 设置区域 -->
+  <view class="settings-card">
+    <view class="section-title">
+      <text class="title-icon">⚙️</text>
+      <text class="title-text">设置</text>
+    </view>
+
+        <!-- 替换原来的两个速度控制块为这一个 -->
+        <view class="setting-group">
+      <text class="setting-label">⚡ 滚动速度</text>
+      <view class="speed-control">
+        <text class="speed-label {{speed <= 300 ? 'active' : ''}}">快</text>
+        <slider 
+          class="speed-slider" 
+          min="50" 
+          max="2000" 
+          step="50"
+          value="{{speed}}" 
+          bindchange="onSpeedChange"
+          show-value="{{true}}"
+        />
+        <text class="speed-label {{speed >= 1500 ? 'active' : ''}}">慢</text>
+      </view>
+      <text class="setting-hint">
+        {{isAutoRunning ? '滚动中，速度实时生效' : '当前速度：' + speed + 'ms/次（开始计时后生效）'}}
+      </text>
+    </view>
+
+    <!-- 快捷数量选择 -->
+    <view class="setting-group">
+      <text class="setting-label">快捷数量</text>
+      <view class="quick-buttons">
+        <view class="quick-btn" wx:for="{{quickCounts}}" wx:key="index" bindtap="setQuickCount" data-count="{{item}}">
+          {{item}}个
+        </view>
+      </view>
+    </view>
+    
+
+    <!-- 快捷范围选择 -->
+    <view class="setting-group">
+      <text class="setting-label">快捷范围</text>
+      <view class="quick-buttons">
+        <view class="quick-btn" wx:for="{{quickRanges}}" wx:key="index" bindtap="setQuickRange" data-min="{{item.min}}" data-max="{{item.max}}">
+          {{item.min}}-{{item.max}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量设置 -->
+    <view class="setting-group">
+      <text class="setting-label">生成数量</text>
+      <view class="number-input-wrapper">
+        <view class="number-input-btn" bindtap="decrementCount">-</view>
+        <input class="number-input" type="number" value="{{count}}" bindinput="onCountInput" />
+        <view class="number-input-btn" bindtap="incrementCount">+</view>
+      </view>
+      <text class="setting-hint">最多生成{{maxCount}}个不重复数字</text>
+    </view>
+
+    <!-- 范围设置 -->
+    <view class="setting-group">
+      <text class="setting-label">范围设置</text>
+      <view class="range-inputs">
+        <view class="range-item">
+          <text class="range-label">最小值</text>
+          <input class="range-input" type="number" value="{{minValue}}" bindinput="onMinInput" />
+        </view>
+        <text class="range-sep">→</text>
+        <view class="range-item">
+          <text class="range-label">最大值</text>
+          <input class="range-input" type="number" value="{{maxValue}}" bindinput="onMaxInput" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 重复选项 -->
+    <view class="setting-group">
+      <text class="setting-label">重复出现</text>
+      <view class="radio-group">
+        <view class="radio-item {{!allowRepeat ? 'active' : ''}}" bindtap="setAllowRepeat" data-allow="{{false}}">
+          <text>🔒 不重复</text>
+        </view>
+        <view class="radio-item {{allowRepeat ? 'active' : ''}}" bindtap="setAllowRepeat" data-allow="{{true}}">
+          <text>🔄 可重复</text>
+        </view>
+      </view>
+    </view>
+
+
+  </view>
+
+  <!-- 历史记录（可选） -->
+  <view class="history-card" wx:if="{{historyList.length > 0}}">
+    <view class="section-title">
+      <text class="title-icon">📜</text>
+      <text class="title-text">历史记录</text>
+      <text class="clear-history" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="index">
+        <text class="history-time">{{item.time}}</text>
+        <text class="history-result">{{item.result}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>海拥工具箱 · 随机数生成器</text>
+  </view>
+</view>
+<back-home />

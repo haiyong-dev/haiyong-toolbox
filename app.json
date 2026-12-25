@@ -1,0 +1,118 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg-fun",
+      "name": "fun",
+      "pages": [
+        "what-to-eat/what-to-eat",
+        "kfc/kfc",
+        "holiday/holiday",
+        "relative/relative",
+        "wheel/wheel",
+        "woodfish/woodfish",
+        "offwork/offwork",
+        "random/random",
+        "dice/dice",
+        "world-clock/world-clock",
+        "photo-tree/photo-tree"
+      ]
+    },
+    {
+      "root": "pkg-calc",
+      "name": "calc",
+      "pages": [
+        "work-value/work-value",
+        "retire/retire",
+        "unit-converter/unit-converter",
+        "date-calc/date-calc",
+        "age-calc/age-calc",
+        "bmi/bmi",
+        "mortgage/mortgage",
+        "discount-calc/discount-calc",
+        "full-reduction/full-reduction",
+        "aa-split/aa-split",
+        "fuel-cost/fuel-cost",
+        "electricity-cost/electricity-cost",
+        "water-cost/water-cost",
+        "gas-cost/gas-cost",
+        "time-offset/time-offset",
+        "duration-converter/duration-converter",
+        "pace-speed/pace-speed",
+        "unit-price/unit-price",
+        "express-weight/express-weight",
+        "calculator/calculator",
+        "worth-calc/worth-calc"
+      ]
+    },
+    {
+      "root": "pkg-dev",
+      "name": "dev",
+      "pages": [
+        "word-count/word-count",
+        "converter/converter",
+        "baseConverter/baseConverter",
+        "password/password",
+        "uuid/uuid",
+        "qrcode/qrcode",
+        "text-dedupe/text-dedupe",
+        "json-format/json-format",
+        "timestamp/timestamp",
+        "hash-crypto/hash-crypto",
+        "codec/codec",
+        "color-convert/color-convert",
+        "text-diff/text-diff",
+        "regex-test/regex-test"
+      ]
+    },
+    {
+      "root": "pkg-image",
+      "name": "image",
+      "pages": [
+        "color-picker/color-picker",
+        "image-compress/image-compress",
+        "image-crop/image-crop",
+        "image-rotate/image-rotate",
+        "image-watermark/image-watermark",
+        "image-grid/image-grid",
+        "avatar-round/avatar-round",
+        "solid-image/solid-image",
+        "image-info/image-info",
+        "doodle-sign/doodle-sign",
+        "christmas-avatar/christmas-avatar"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#161622",
+    "navigationBarTitleText": "海拥工具箱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F5F0"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8E8E9E",
+    "selectedColor": "#161622",
+    "backgroundColor": "#161622",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "工具箱"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "back-home": "/components/back-home/back-home"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

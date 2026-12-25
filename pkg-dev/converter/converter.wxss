@@ -1,0 +1,142 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+/* 选项卡样式 */
+.tab-bar {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 2rpx solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 32rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #006AAD;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4rpx;
+  background-color: #006AAD;
+}
+
+/* 面板样式 */
+.panel {
+  padding: 30rpx;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #006AAD;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+/* 输入框样式 */
+.textarea-wrapper {
+  background-color: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #c5e2f2;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.input-textarea {
+  width: 100%;
+  min-height: 400rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+/* 按钮组样式 */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.btn {
+  flex: 1;
+  min-width: 160rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+  margin: 0;
+  padding: 0;
+}
+
+.btn-primary {
+  background-color: #006AAD;
+  color: #fff;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* 输出区域样式 */
+.output-wrapper {
+  background-color: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #c5e2f2;
+  padding: 20rpx;
+  margin-top: 20rpx;
+}
+
+.output-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.output-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 底部提示 */
+.footer-tip {
+  position: fixed;
+  bottom: 50rpx;    
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+}

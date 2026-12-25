@@ -1,0 +1,83 @@
+<!-- pages/color-picker/color-picker.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">图片取色器/拾色器</text>
+    <text class="desc">点击图片任意位置获取颜色值</text>
+  </view>
+
+  <view class="upload-area">
+    <button class="upload-btn" bindtap="chooseImage">
+      <text class="upload-icon">📷</text>
+      <text>上传图片</text>
+    </button>
+  </view>
+
+  <!-- 显示图片区域 -->
+  <view class="image-container" wx:if="{{showImage}}">
+    <image 
+      id="displayImage"
+      class="color-image"
+      src="{{imagePath}}"
+      mode="widthFix"
+      bindtap="getColorAtPosition"
+      show-menu-by-longpress="{{true}}"
+    />
+    <view class="image-tip">👆 点击图片取色</view>
+  </view>
+
+  <!-- 没有图片时的占位 -->
+  <view class="image-container empty" wx:else>
+    <view class="empty-placeholder">
+      <text class="empty-icon">🖼️</text>
+      <text class="empty-text">点击上方按钮上传图片</text>
+    </view>
+  </view>
+
+  <!-- 隐藏的canvas，用于取色 -->
+  <canvas 
+    id="hiddenCanvas"
+    type="2d"
+    style="position: fixed; left: -9999px; top: -9999px; width: 1px; height: 1px;"
+  ></canvas>
+
+  <view class="result-card">
+    <view class="result-header">
+      <text class="result-title">取色结果</text>
+    </view>
+    
+    <view class="color-preview" style="background-color: {{hexColor}}"></view>
+    
+    <view class="color-row">
+      <text class="color-label">HEX:</text>
+      <text class="color-value">{{hexColor}}</text>
+      <button class="copy-btn" bindtap="copyHex">复制</button>
+    </view>
+    
+    <view class="color-row">
+      <text class="color-label">RGB:</text>
+      <text class="color-value">{{rgbColor}}</text>
+      <button class="copy-btn" bindtap="copyRgb">复制</button>
+    </view>
+  </view>
+
+  <view class="palette-card" wx:if="{{paletteColors.length > 0}}">
+    <view class="palette-header">
+      <text class="palette-title">推荐色卡</text>
+    </view>
+    <view class="palette-list">
+      <view 
+        wx:for="{{paletteColors}}" 
+        wx:key="index"
+        class="palette-item"
+        style="background-color: rgb({{item.r}},{{item.g}},{{item.b}})"
+        data-color="{{item}}"
+        bindtap="onPaletteTap"
+      ></view>
+    </view>
+  </view>
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>海拥工具箱 · 图片取色器</text>
+  </view>
+</view>
+<back-home />

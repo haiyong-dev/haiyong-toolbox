@@ -1,0 +1,4 @@
+const life=require('../life-tool')
+const share=require('../../utils/tool-share')
+const id='aaSplit'
+Page(Object.assign({data:{amount:'',people:'',extra:'',result:'请输入总金额和人数'},onLoad(){const d=life.load(id);if(d)this.setData(d)},setAmount(e){this.setData({amount:e.detail.value})},setPeople(e){this.setData({people:e.detail.value})},setExtra(e){this.setData({extra:e.detail.value})},calc(){const amount=life.num(this.data.amount),people=Math.floor(life.num(this.data.people)),extra=life.num(this.data.extra||0);if(!(amount>=0)||!(people>0)||!(extra>=0)){life.showInvalid('请输入有效金额和人数');return}const total=amount+extra,each=total/people,result=`总计：${life.money(total)} 元\n人数：${people} 人\n每人应付：${life.money(each)} 元`;this.setData({result});life.save(id,{amount:this.data.amount,people:this.data.people,extra:this.data.extra,result})},clearRecent(){life.clear(id);this.setData({amount:'',people:'',extra:'',result:'请输入总金额和人数'})}},share('AA分账','/pkg-calc/aa-split/aa-split')))

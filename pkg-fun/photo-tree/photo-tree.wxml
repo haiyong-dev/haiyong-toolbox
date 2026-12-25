@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 舞台区（严格 2:3 比例复刻 900×1350 原版画面） -->
+  <view class="stage">
+    <canvas
+      id="treeCanvas"
+      type="2d"
+      class="tree-canvas"
+      disable-scroll="true"
+      bindtouchstart="onTreeTouchStart"
+      bindtouchmove="onTreeTouchMove"
+      bindtouchend="onTreeTouchEnd"
+    ></canvas>
+
+    <view class="effects">
+      <view class="fx-btn" bindtap="onColor">换色</view>
+      <view class="fx-btn {{spin ? 'active' : ''}}" bindtap="onSpin">旋转</view>
+      <view class="fx-btn" bindtap="onShake">摇晃</view>
+      <view class="fx-btn" bindtap="onWave">波动</view>
+      <view class="fx-btn {{open ? 'active' : ''}}" bindtap="onBurst">{{open ? '聚拢' : '散开'}}</view>
+    </view>
+    <view class="hint-line">轻点弹跳 · 拖动挂件 · 长按放大</view>
+  </view>
+
+  <!-- 控制面板（1:1 复刻原版功能） -->
+  <view class="card">
+    <view class="title">🎄 照片圣诞树</view>
+    <view class="sub-desc">圈出照片里的主角，让它挂满整棵树。</view>
+
+    <button class="btn secondary" bindtap="pickPhoto" disabled="{{thumbs.length >= 15}}">＋ 选择照片</button>
+    <view class="tip-txt">{{tip}}</view>
+
+    <view class="thumbs" wx:if="{{thumbs.length}}">
+      <view class="thumb-item" wx:for="{{thumbs}}" wx:key="id" data-index="{{index}}" bindtap="removeThumb">
+        <image class="thumb-pic" src="{{item.path}}" mode="aspectFit" />
+        <view class="thumb-x">✕</view>
+      </view>
+    </view>
+
+    <view class="label">祝福语</view>
+    <input class="input" maxlength="24" value="{{wish}}" bindinput="onWishInput" placeholder="Merry Christmas" />
+
+    <view class="label">署名</view>
+    <input class="input" maxlength="20" value="{{from}}" bindinput="onFromInput" placeholder="写下你的名字（选填）" />
+
+    <view class="row">
+      <button class="btn ghost" bindtap="toggleMusic">{{musicOn ? '暂停音乐' : '开启音乐'}}</button>
+      <button class="btn ghost" bindtap="resetAll">恢复示例</button>
+    </view>
+    <button class="btn" bindtap="saveImage">保存高清图片 ↓</button>
+  </view>
+
+  <!-- 隐藏 360×360 抠图导出画布 -->
+  <canvas id="cutExportCanvas" type="2d" class="offscreen-canvas"></canvas>
+</view>
+
+<!-- 抠图弹窗（沿着主角的轮廓画一圈） -->
+<view class="cut-modal" wx:if="{{showCutModal}}">
+  <view class="cut-mask" bindtap="cancelCut"></view>
+  <view class="cut-dialog">
+    <view class="cut-title">沿着主角的轮廓画一圈</view>
+    <view class="cut-canvas-wrap">
+      <canvas
+        id="maskCanvas"
+        type="2d"
+        class="mask-canvas"
+        style="width: {{maskCssW}}rpx; height: {{maskCssH}}rpx;"
+        disable-scroll="true"
+        bindtouchstart="onMaskStart"
+        bindtouchmove="onMaskMove"
+        bindtouchend="onMaskEnd"
+      ></canvas>
+    </view>
+    <view class="cut-ops">
+      <button class="cut-btn ghost" bindtap="addCutWhole">挂整张图</button>
+      <button class="cut-btn ghost" bindtap="redoCut">重画</button>
+      <button class="cut-btn primary" bindtap="addCutDone" disabled="{{!canFinishCut}}">画好了</button>
+    </view>
+    <button class="cut-cancel" bindtap="cancelCut">取消</button>
+  </view>
+</view>
+<back-home />

@@ -1,0 +1,4 @@
+const imgTool=require('../../utils/image-tool')
+const toolShare=require('../../utils/tool-share')
+const values=[1,4/3,16/9,9/16]
+Page(Object.assign({data:{color:'#667eea',ratios:['1:1','4:3','16:9','9:16'],ratioIndex:0,canvasWidth:300,canvasHeight:300,resultPath:'',hasResult:false},onLoad(){this.generate()},setColor(e){this.setData({color:e.detail.value})},setRatio(e){this.setData({ratioIndex:Number(e.detail.value)})},generate(){const color=/^#[0-9a-fA-F]{6}$/.test(this.data.color)?this.data.color:'#667eea',ratio=values[this.data.ratioIndex],cw=300,ch=Math.round(300/ratio);this.setData({canvasWidth:cw,canvasHeight:ch},()=>{const ctx=wx.createCanvasContext('imgCanvas',this);ctx.setFillStyle(color);ctx.fillRect(0,0,cw,ch);ctx.draw(false,()=>imgTool.exportCanvas(this,'imgCanvas',cw,ch,.95))})},save(){imgTool.saveImage(this.data.resultPath)}},toolShare('纯色图生成','/pkg-image/solid-image/solid-image')))

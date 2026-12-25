@@ -1,0 +1,38 @@
+@import "../../pages/tool-common.wxss";
+.clock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  border-radius: 26rpx;
+}
+.clock-row.day {
+  background: #FAF8F5;
+  color: #161622;
+}
+.clock-row.night {
+  background: #161622;
+  color: #FFFFFF;
+}
+.clock-city {
+  font-size: 28rpx;
+  font-weight: 800;
+  margin-bottom: 4rpx;
+}
+.clock-sub {
+  font-size: 22rpx;
+  opacity: 0.68;
+}
+.clock-time {
+  font-size: 38rpx;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.clock-row.night .clock-time {
+  color: #C4F320;
+}

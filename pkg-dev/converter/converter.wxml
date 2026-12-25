@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 切换选项卡 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'english' ? 'active' : ''}}" 
+          bindtap="switchTab" data-tab="english">
+      英文大小写转换
+    </view>
+    <view class="tab-item {{currentTab === 'chinese' ? 'active' : ''}}" 
+          bindtap="switchTab" data-tab="chinese">
+      人民币大写转换
+    </view>
+  </view>
+
+  <!-- 英文转换面板 -->
+  <view class="panel" wx:if="{{currentTab === 'english'}}">
+    <view class="panel-title">英文大小写转换、首字母大写转换</view>
+    
+    <!-- 输入区域 -->
+    <view class="textarea-wrapper">
+      <textarea class="input-textarea" 
+                placeholder="请输入要转换的英文内容..." 
+                bindinput="onEnglishInput"
+                value="{{englishInput}}"
+                maxlength="-1"
+                auto-height>
+      </textarea>
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="button-group">
+      <button class="btn btn-primary" bindtap="toUpperCase">转换成大写</button>
+      <button class="btn btn-primary" bindtap="toLowerCase">转换成小写</button>
+      <button class="btn btn-primary" bindtap="toUpperCaseFirst">首字母大写</button>
+      <button class="btn btn-secondary" bindtap="copyEnglish">复制</button>
+      <button class="btn btn-secondary" bindtap="clearEnglish">清空</button>
+    </view>
+
+    <!-- 输出区域（可选，显示转换结果） -->
+    <view class="output-wrapper" wx:if="{{englishOutput}}">
+      <view class="output-label">转换结果：</view>
+      <view class="output-text">{{englishOutput}}</view>
+    </view>
+  </view>
+
+  <!-- 人民币转换面板 -->
+  <view class="panel" wx:if="{{currentTab === 'chinese'}}">
+    <view class="panel-title">人民币数字大写转换</view>
+    
+    <!-- 输入区域 -->
+    <view class="textarea-wrapper">
+      <textarea class="input-textarea" 
+                placeholder="请输入要转换的数字金额（如：123.45）..." 
+                bindinput="onChineseInput"
+                value="{{chineseInput}}"
+                maxlength="-1"
+                auto-height>
+      </textarea>
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="button-group">
+      <button class="btn btn-primary" bindtap="convertToChinese">转换成中文大写</button>
+      <button class="btn btn-secondary" bindtap="copyChinese">复制</button>
+      <button class="btn btn-secondary" bindtap="clearChinese">清空</button>
+    </view>
+
+    <!-- 输出区域 -->
+    <view class="output-wrapper" wx:if="{{chineseOutput}}">
+      <view class="output-label">转换结果：</view>
+      <view class="output-text">{{chineseOutput}}</view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>海拥工具箱 · 让工具更实用</text>
+  </view>
+</view>
+<back-home />

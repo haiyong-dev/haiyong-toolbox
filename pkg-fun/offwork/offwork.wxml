@@ -1,0 +1,119 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-icon">🏃</view>
+    <view class="header-title">下班倒计时</view>
+    <view class="header-desc">打工人，坚持就是胜利</view>
+  </view>
+
+  <!-- 主倒计时卡片 -->
+  <view class="countdown-card">
+    <view class="countdown-label">{{isWorkDay ? '距离下班还有' : '周末快乐！'}}</view>
+    <view class="countdown-time" wx:if="{{isWorkDay && !isAfterWork}}">
+      <text class="hours">{{hours}}</text>
+      <text class="colon">:</text>
+      <text class="minutes">{{minutes}}</text>
+      <text class="colon">:</text>
+      <text class="seconds">{{seconds}}</text>
+    </view>
+    <view class="countdown-result" wx:else>
+      <text class="result-text">{{resultMessage}}</text>
+    </view>
+    <view class="countdown-progress" wx:if="{{isWorkDay && !isAfterWork}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{workProgress}}"></view>
+      </view>
+      <view class="progress-text">今日工作进度 {{workProgress}}%</view>
+    </view>
+  </view>
+
+  <!-- 当前时间 -->
+  <view class="time-card">
+    <view class="time-label">📅 当前时间</view>
+    <view class="time-value">{{currentTime}}</view>
+  </view>
+
+  <!-- 上班天数设置 -->
+  <view class="setting-card">
+    <view class="setting-title">
+      <text>📅 上班天数设置</text>
+      <text class="setting-reset" bindtap="resetWorkDays">重置</text>
+    </view>
+    <view class="workdays-row">
+      <view class="workdays-option {{workDays === 'weekday' ? 'active' : ''}}" bindtap="setWorkDays" data-type="weekday">
+        <view class="workdays-info">
+          <text class="workdays-name">周一至周五</text>
+          <text class="workdays-desc">双休日休息</text>
+        </view>
+        <view class="workdays-check" wx:if="{{workDays === 'weekday'}}">✓</view>
+      </view>
+      <view class="workdays-option {{workDays === 'weekday_sat' ? 'active' : ''}}" bindtap="setWorkDays" data-type="weekday_sat">
+        <view class="workdays-info">
+          <text class="workdays-name">周一至周六</text>
+          <text class="workdays-desc">单休日休息</text>
+        </view>
+        <view class="workdays-check" wx:if="{{workDays === 'weekday_sat'}}">✓</view>
+      </view>
+      <view class="workdays-option {{workDays === 'allday' ? 'active' : ''}}" bindtap="setWorkDays" data-type="allday">
+        <view class="workdays-info">
+          <text class="workdays-name">周一至周日</text>
+          <text class="workdays-desc">全年无休</text>
+        </view>
+        <view class="workdays-check" wx:if="{{workDays === 'allday'}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下班时间设置 -->
+  <view class="setting-card">
+    <view class="setting-title">
+      <text>⚙️ 下班时间设置</text>
+      <text class="setting-reset" bindtap="resetTime">重置</text>
+    </view>
+    <view class="setting-row">
+      <view class="setting-item" bindtap="selectWorkEnd">
+        <text class="setting-label">⏰ 工作日下班</text>
+        <text class="setting-value">{{workEndTime}}</text>
+      </view>
+      <!-- <view class="setting-item" bindtap="selectWeekendEnd">
+        <text class="setting-label">🎉 周末下班</text>
+        <text class="setting-value">{{weekendEndTime}}</text>
+      </view> -->
+    </view>
+    <view class="setting-note">💡 点击时间可自定义修改</view>
+  </view>
+
+  <!-- 摸鱼激励语 -->
+  <view class="motivation-card">
+    <view class="motivation-text">{{motivationText}}</view>
+  </view>
+    <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 下班倒计时</text>
+</view>
+</view>
+
+<!-- 时间选择弹窗 -->
+<view class="modal-mask" wx:if="{{showPicker}}" bindtap="hidePicker">
+  <view class="picker-container" catchtap="preventClose">
+    <view class="picker-title">选择下班时间</view>
+    <picker-view 
+      class="picker-view" 
+      value="{{pickerValue}}" 
+      bindchange="onPickerChange"
+    >
+      <picker-view-column>
+        <view wx:for="{{hoursList}}" wx:key="index" class="picker-item">{{item}}时</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{minutesList}}" wx:key="index" class="picker-item">{{item}}分</view>
+      </picker-view-column>
+    </picker-view>
+    <view class="picker-btns">
+      <button class="picker-cancel" bindtap="hidePicker">取消</button>
+      <button class="picker-confirm" bindtap="confirmPicker">确定</button>
+    </view>
+  </view>
+
+</view>
+<back-home />

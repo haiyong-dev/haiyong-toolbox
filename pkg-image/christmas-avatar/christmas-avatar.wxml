@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 实时互动头像画布 -->
+  <view class="card stage-card">
+    <view class="head-row">
+      <view class="title" style="margin-bottom:0;">圣诞头像</view>
+      <text class="sub-badge">{{movingPhoto ? '拖动照片 · 双指缩放' : '拖动贴纸 · 点空白预览'}}</text>
+    </view>
+
+    <view class="canvas-wrap">
+      <canvas
+        id="avatarCanvas"
+        type="2d"
+        class="avatar-canvas"
+        disable-scroll="true"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtouchcancel="onTouchEnd"
+      ></canvas>
+    </view>
+
+    <view class="adjust-box" wx:if="{{activeId && !movingPhoto}}">
+      <view class="adjust-row">
+        <text>旋转</text>
+        <slider class="adjust-slider" min="-180" max="180" value="{{activeRotate}}" block-size="20" activeColor="#175347" bindchanging="onRotateChange" bindchange="onRotateChange" />
+        <text class="adjust-value">{{activeRotate}}°</text>
+        <view class="adjust-action" bindtap="flipActive">翻转</view>
+      </view>
+      <view class="adjust-row">
+        <text>缩放</text>
+        <slider class="adjust-slider" min="40" max="220" value="{{activeScale}}" block-size="20" activeColor="#B52836" bindchanging="onScaleChange" bindchange="onScaleChange" />
+        <text class="adjust-value">{{activeScale}}%</text>
+        <view class="adjust-action danger" bindtap="deleteActive">删除</view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasAvatar}}" class="photo-tools">
+      <view class="photo-row">
+        <text class="photo-label">头顶留白</text>
+        <view class="fit-options">
+          <view data-side="-1" bindtap="fitHat">人物靠左</view>
+          <view data-side="0" bindtap="fitHat">居中</view>
+          <view data-side="1" bindtap="fitHat">人物靠右</view>
+        </view>
+      </view>
+      <view class="photo-row">
+        <view class="photo-mode {{movingPhoto ? 'editing' : ''}}" bindtap="togglePhotoEdit">{{movingPhoto ? '完成调整' : '调整照片'}}</view>
+        <block wx:if="{{movingPhoto}}">
+          <slider class="photo-slider" min="60" max="200" value="{{photoZoom}}" block-size="18" activeColor="#175347" bindchanging="zoomPhoto" bindchange="zoomPhoto" />
+          <text class="zoom-value">{{photoZoom}}%</text>
+        </block>
+        <text wx:else class="photo-tip">可平移、缩放底图</text>
+        <view class="photo-reset" data-side="reset" bindtap="fitHat">重置</view>
+      </view>
+    </view>
+    <view class="row" style="margin-top: 16rpx;">
+      <button class="btn secondary" open-type="chooseAvatar" bindchooseavatar="onChooseWxAvatar">用微信头像</button>
+      <button class="btn" bindtap="chooseAlbum">相册选图</button>
+    </view>
+  </view>
+
+  <!-- 贴纸库（支持多贴纸叠加） -->
+  <view class="card">
+    <view class="head-row">
+      <view class="panel-title">圣诞帽</view>
+      <view class="add-hat" data-type="newHat" bindtap="addSticker">＋ 加一顶</view>
+    </view>
+    <view class="hat-list">
+      <view wx:for="{{hats}}" wx:key="id" class="hat-option {{selectedType === item.id ? 'chosen' : ''}}"
+        data-type="{{item.id}}" bindtap="chooseHat">
+        <image class="hat-image" src="{{item.src}}" mode="aspectFit" />
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="head-row">
+      <view class="panel-title">节日挂件</view>
+      <view wx:if="{{stickers.length}}" class="sticker-actions">
+        <view class="remove-selected" bindtap="deleteActive">
+          <image wx:if="{{activeId && !movingPhoto}}" class="selected-thumb" src="{{stickerSources[selectedType]}}" mode="aspectFit" />
+          <text>删除选中</text>
+        </view>
+        <view class="clear-link" bindtap="clearStickers">清空贴纸</view>
+      </view>
+    </view>
+    <view class="sticker-list">
+      <view wx:for="{{stickerTypes}}" wx:key="id"
+        class="decor-tile {{selectedType === item.id ? 'chosen' : ''}}"
+        data-type="{{item.id}}" bindtap="addSticker">
+        <image class="sticker-thumb" src="{{item.src}}" mode="aspectFit" />
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="head-row">
+      <view class="panel-title">圣诞相框</view>
+      <text class="shape-tag">{{roundAvatar ? '圆形' : '方形'}}</text>
+    </view>
+    <view class="frame-list">
+      <view wx:for="{{frameOptions}}" wx:key="id"
+        class="decor-tile frame-tile {{frameId === item.id ? 'chosen' : ''}}"
+        data-id="{{item.id}}" bindtap="setFrame">
+        <view class="frame-thumb {{roundAvatar ? 'round' : ''}}">
+          <view wx:if="{{item.id === 'none'}}" class="empty-frame"></view>
+          <image wx:else class="frame-image {{item.id === 'badge2026' ? 'corner' : ''}} {{item.roundSrc ? 'ring' : ''}}"
+            src="{{roundAvatar && item.roundSrc ? item.roundSrc : item.src}}" mode="aspectFit" />
+        </view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="switch-row">
+      <text>飘雪与星光</text>
+      <switch checked="{{snowOverlay}}" color="#175347" bindchange="toggleSnow" />
+    </view>
+    <view class="switch-row">
+      <text>圆形头像 · 透明底 PNG</text>
+      <switch checked="{{roundAvatar}}" color="#175347" bindchange="toggleRound" />
+    </view>
+
+    <view class="row" style="margin-top: 12rpx;">
+      <button class="btn ghost" bindtap="previewAvatar">预览大图</button>
+      <button class="btn accent" bindtap="saveAvatar">保存高清头像</button>
+    </view>
+  </view>
+</view>
+<back-home />

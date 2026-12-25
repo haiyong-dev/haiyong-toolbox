@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="title">⏰ 时间加减</view>
+    <picker mode="time" value="{{baseTime}}" bindchange="setBaseTime">
+      <view class="picker">开始时间：{{baseTime}}</view>
+    </picker>
+    <view class="seg-row">
+      <view class="seg-btn {{direction === 1 ? 'active' : ''}}" data-dir="1" bindtap="setDirection">＋ 往后加时间</view>
+      <view class="seg-btn {{direction === -1 ? 'active' : ''}}" data-dir="-1" bindtap="setDirection">－ 往前减时间</view>
+    </view>
+    <input class="input" type="digit" value="{{hours}}" placeholder="小时数（如 2）" bindinput="setHours" />
+    <input class="input" type="digit" value="{{minutes}}" placeholder="分钟数（如 30）" bindinput="setMinutes" />
+    <button class="btn" bindtap="calc">计算</button>
+    <button class="btn secondary" bindtap="clearRecent">清空最近结果</button>
+    <view class="result">{{result}}</view>
+  </view>
+</view>
+<back-home />

@@ -1,0 +1,2 @@
+const toolShare=require('../../utils/tool-share')
+Page(Object.assign({data:{height:'',weight:'',result:'请输入身高和体重'},setHeight(e){this.setData({height:e.detail.value},()=>this.calc())},setWeight(e){this.setData({weight:e.detail.value},()=>this.calc())},calc(){const h=Number(this.data.height)/100,w=Number(this.data.weight);if(!h||!w)return;const bmi=w/h/h;const status=bmi<18.5?'偏瘦':bmi<24?'正常':bmi<28?'偏胖':'肥胖';this.setData({result:`BMI：${bmi.toFixed(1)}\n范围：${status}`})}},toolShare('BMI计算','/pkg-calc/bmi/bmi')))

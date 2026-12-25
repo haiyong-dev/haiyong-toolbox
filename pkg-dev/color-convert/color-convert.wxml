@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🌈 颜色转换与调色板</view>
+    <view class="swatch-hero" style="background: {{previewHex}};">
+      <text class="swatch-code">{{previewHex}}</text>
+    </view>
+
+    <view class="label">输入 HEX 色值</view>
+    <input class="input" value="{{hexInput}}" bindinput="onHexInput" placeholder="#FF6B2C" />
+
+    <view class="label">R 通道：{{r}}</view>
+    <slider min="0" max="255" value="{{r}}" data-ch="r" activeColor="#FF5252" bindchanging="onSlider" bindchange="onSlider" />
+    <view class="label">G 通道：{{g}}</view>
+    <slider min="0" max="255" value="{{g}}" data-ch="g" activeColor="#00C9A7" bindchanging="onSlider" bindchange="onSlider" />
+    <view class="label">B 通道：{{b}}</view>
+    <slider min="0" max="255" value="{{b}}" data-ch="b" activeColor="#38B6FF" bindchanging="onSlider" bindchange="onSlider" />
+  </view>
+
+  <view class="card">
+    <view class="label">点击复制色值</view>
+    <view class="color-line" data-val="{{previewHex}}" bindtap="copy"><text>HEX</text><text class="mono">{{previewHex}}</text></view>
+    <view class="color-line" data-val="{{rgbStr}}" bindtap="copy"><text>RGB</text><text class="mono">{{rgbStr}}</text></view>
+    <view class="color-line" data-val="{{hslStr}}" bindtap="copy"><text>HSL</text><text class="mono">{{hslStr}}</text></view>
+    <view class="color-line" data-val="{{hsvStr}}" bindtap="copy"><text>HSV</text><text class="mono">{{hsvStr}}</text></view>
+    <view class="color-line" data-val="{{cmykStr}}" bindtap="copy"><text>CMYK</text><text class="mono">{{cmykStr}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="label">潮流多巴胺预设色板</view>
+    <view class="preset-grid">
+      <view class="preset-item" wx:for="{{presets}}" wx:key="hex" data-hex="{{item.hex}}" bindtap="pickPreset">
+        <view class="preset-dot" style="background: {{item.hex}};"></view>
+        <text class="preset-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+<back-home />

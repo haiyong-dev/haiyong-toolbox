@@ -1,0 +1,213 @@
+<view class="container">
+  <!-- 头部标题 -->
+  <view class="header">
+    <view class="header-icon">💼</view>
+    <view class="header-title">工作性价比计算器</view>
+    <view class="header-desc">测测你的工作到底值不值</view>
+  </view>
+
+  <!-- 评分参考卡片 -->
+  <view class="score-ref">
+    <view class="ref-title">📊 性价比评分参考</view>
+    <view class="ref-list">
+      <view class="ref-item poor">
+        <text class="ref-tag">低于0.8</text>
+        <text class="ref-desc">很惨 💔</text>
+      </view>
+      <view class="ref-item normal">
+        <text class="ref-tag">0.8 - 1.5</text>
+        <text class="ref-desc">一般 😐</text>
+      </view>
+      <view class="ref-item good">
+        <text class="ref-tag">1.5 - 2.0</text>
+        <text class="ref-desc">很爽 😊</text>
+      </view>
+      <view class="ref-item great">
+        <text class="ref-tag">高于2.0</text>
+        <text class="ref-desc">爽到爆 🤩</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-card">
+    <!-- 平均日薪 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">💰</text>
+        <text class="label">平均日薪</text>
+      </view>
+      <view class="input-wrapper">
+        <input type="digit" class="input" placeholder="例如：500" bindinput="onSalaryInput" value="{{salary}}" />
+        <text class="input-unit">元</text>
+      </view>
+      <text class="note">每月工资 ÷ 实际上班天数</text>
+    </view>
+
+    <!-- 工作时长 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">⏰</text>
+        <text class="label">工作时长</text>
+      </view>
+      <view class="input-wrapper">
+        <input type="digit" class="input" placeholder="例如：8" bindinput="onWorkHoursInput" value="{{workHours}}" />
+        <text class="input-unit">小时</text>
+      </view>
+      <text class="note">下班时间 - 上班时间</text>
+    </view>
+
+    <!-- 通勤时长 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">🚗</text>
+        <text class="label">通勤时长</text>
+      </view>
+      <view class="input-wrapper">
+        <input type="digit" class="input" placeholder="例如：1.5" bindinput="onCommuteInput" value="{{commute}}" />
+        <text class="input-unit">小时</text>
+      </view>
+    </view>
+
+    <!-- 摸鱼时长 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">🐟</text>
+        <text class="label">摸鱼时长</text>
+      </view>
+      <view class="input-wrapper">
+        <input type="digit" class="input" placeholder="例如：2" bindinput="onSlackInput" value="{{slack}}" />
+        <text class="input-unit">小时</text>
+      </view>
+      <text class="note">吃饭、午休、划水时间</text>
+    </view>
+
+    <!-- 学历系数 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">🎓</text>
+        <text class="label">学历系数</text>
+      </view>
+      <picker mode="selector" range="{{educationOptions}}" bindchange="onEducationChange">
+        <view class="picker-wrapper">
+          <text>{{educationOptions[educationIndex]}}</text>
+          <text class="picker-arrow">⌵</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 工作环境 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">🏢</text>
+        <text class="label">工作环境</text>
+      </view>
+      <picker mode="selector" range="{{environmentOptions}}" bindchange="onEnvironmentChange">
+        <view class="picker-wrapper">
+          <text>{{environmentOptions[environmentIndex]}}</text>
+          <text class="picker-arrow">⌵</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 异性环境 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">💃</text>
+        <text class="label">异性环境</text>
+      </view>
+      <picker mode="selector" range="{{genderOptions}}" bindchange="onGenderChange">
+        <view class="picker-wrapper">
+          <text>{{genderOptions[genderIndex]}}</text>
+          <text class="picker-arrow">⌵</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 同事环境 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">👥</text>
+        <text class="label">同事环境</text>
+      </view>
+      <picker mode="selector" range="{{colleagueOptions}}" bindchange="onColleagueChange">
+        <view class="picker-wrapper">
+          <text>{{colleagueOptions[colleagueIndex]}}</text>
+          <text class="picker-arrow">⌵</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 职业资格 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">📜</text>
+        <text class="label">职业资格</text>
+      </view>
+      <picker mode="selector" range="{{qualificationOptions}}" bindchange="onQualificationChange">
+        <view class="picker-wrapper">
+          <text>{{qualificationOptions[qualificationIndex]}}</text>
+          <text class="picker-arrow">⌵</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 8:30前上班 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label-icon">🌅</text>
+        <text class="label">是否8:30前上班</text>
+      </view>
+      <view class="switch-row">
+        <view class="switch-option {{startBefore830 === false ? 'active' : ''}}" bindtap="toggleStartBefore" data-value="{{false}}">否</view>
+        <view class="switch-option {{startBefore830 === true ? 'active' : ''}}" bindtap="toggleStartBefore" data-value="{{true}}">是</view>
+      </view>
+      <text class="note">早起上班减分哦 😴</text>
+    </view>
+  </view>
+
+  <!-- 计算按钮 -->
+  <view class="btn-calc" bindtap="calculate">
+    <text>🔮 查看性价比</text>
+  </view>
+
+  <!-- 结果卡片 -->
+  <view class="result-card {{showResult ? 'show' : ''}}" wx:if="{{showResult}}">
+    <view class="result-icon">
+      <text wx:if="{{score < 0.8}}">😭</text>
+      <text wx:elif="{{score < 1.5}}">😐</text>
+      <text wx:elif="{{score < 2.0}}">😊</text>
+      <text wx:else>🤩</text>
+    </view>
+    <view class="result-score">
+      <text class="score-label">工作性价比</text>
+      <text class="score-value">{{scoreText}}</text>
+    </view>
+    <view class="result-feedback" style="color: {{feedbackColor}}">
+      {{feedbackText}}
+    </view>
+    <view class="result-animation" wx:if="{{score >= 2.0}}">
+      <text>🎉 恭喜你！🎉</text>
+    </view>
+    <view class="result-animation" wx:elif="{{score < 0.8}}">
+      <text>😢 建议考虑找下家 😢</text>
+    </view>
+    <view class="result-share" bindtap="shareResult">
+      <text>📤 分享结果到朋友圈</text>
+    </view>
+  </view>
+
+  <!-- 公式说明 -->
+  <view class="formula-card">
+    <view class="formula-title">📐 计算公式说明</view>
+    <view class="formula-image">
+      <image src="https://haiyong.site/img/tools/gzxjb.png" mode="widthFix" style="width:100%; border-radius: 16rpx;"></image>
+    </view>
+    <view class="formula-note">结果仅供参考，开心最重要~</view>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 工作性价比计算器</text>
+</view>
+</view>
+<back-home />

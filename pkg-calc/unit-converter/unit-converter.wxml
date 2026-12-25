@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="title">📏 单位换算</view>
+    <picker bindchange="onType" value="{{typeIndex}}" range="{{types}}">
+      <view class="picker">类型：{{types[typeIndex]}}</view>
+    </picker>
+    <view class="seg-row" wx:if="{{types[typeIndex] === '温度'}}">
+      <view class="seg-btn {{!isNegative ? 'active' : ''}}" bindtap="toggleSign">＋ 零上（正数）</view>
+      <view class="seg-btn {{isNegative ? 'active' : ''}}" bindtap="toggleSign">－ 零下（负数）</view>
+    </view>
+    <input class="input" type="digit" value="{{value}}" placeholder="输入数值" bindinput="onValue" />
+    <view class="row">
+      <picker bindchange="onFrom" value="{{fromIndex}}" range="{{units}}">
+        <view class="picker">{{units[fromIndex]}}</view>
+      </picker>
+      <picker bindchange="onTo" value="{{toIndex}}" range="{{units}}">
+        <view class="picker">{{units[toIndex]}}</view>
+      </picker>
+    </view>
+    <view class="result">{{result}}</view>
+  </view>
+</view>
+<back-home />

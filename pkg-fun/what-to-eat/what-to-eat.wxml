@@ -1,0 +1,81 @@
+<view class="container">
+  <!-- 头部装饰 -->
+  <view class="header">
+    <view class="header-icon">🍽️</view>
+    <view class="header-title">今天吃什么</view>
+    <view class="header-desc">别再为吃饭发愁啦~</view>
+  </view>
+
+  <!-- 主卡片 - 显示随机食物 -->
+  <view class="food-card {{isAnimating ? 'shake' : ''}}">
+    <view class="food-icon" wx:if="{{currentFood}}">
+      <text>{{foodIconMap[currentFood] || '🍲'}}</text>
+    </view>
+    <view class="food-name" wx:if="{{currentFood}}">{{currentFood}}</view>
+    <view class="food-placeholder" wx:else>
+      <text>🤔</text>
+      <text class="placeholder-text">点击下方按钮</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮组 -->
+  <view class="btn-group">
+    <view class="btn-main {{isRolling ? 'rolling' : ''}}" bindtap="toggleRoll">
+      <text>{{isRolling ? '🎲 停！' : '🔀 开始'}}</text>
+    </view>
+    <view class="btn-reset" bindtap="pickOne" wx:if="{{!isRolling}}">
+      <text>🎯 随机一下</text>
+    </view>
+  </view>
+
+  <!-- 食物列表管理 -->
+  <view class="food-manager">
+    <view class="manager-header">
+      <text class="manager-title">📋 我的食物库</text>
+      <text class="manager-count">({{foodList.length}}种)</text>
+      <view class="reset-default" bindtap="resetDefaultFoods">
+        <text>↺ 重置</text>
+      </view>
+    </view>
+
+    <!-- 添加新食物 -->
+    <view class="add-food">
+      <input class="add-input" type="text" placeholder="输入新食物，例如：螺蛳粉" bindinput="onNewFoodInput" value="{{newFoodName}}" />
+      <view class="add-btn" bindtap="addFood">
+        <text>+ 添加</text>
+      </view>
+    </view>
+
+    <!-- 食物列表 -->
+    <scroll-view class="food-list" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="food-item" wx:for="{{foodList}}" wx:key="index">
+        <view class="food-item-name">
+          <text class="food-item-icon">{{foodIconMap[item] || '🍲'}}</text>
+          <text>{{item}}</text>
+        </view>
+        <view class="food-item-del" bindtap="deleteFood" data-name="{{item}}" data-index="{{index}}">
+          <text>🗑️</text>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{foodList.length === 0}}">
+        <text>🐟 食物库空空如也，快点添加吧~</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-card" wx:if="{{historyList.length > 0}}">
+    <view class="history-header">
+      <text class="history-title">📜 最近选择</text>
+      <text class="history-clear" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <text class="history-item" wx:for="{{historyList}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+  <!-- 底部提示 -->
+<view class="footer-tip">
+  <text>海拥工具箱 · 今天吃什么</text>
+</view>
+</view>
+<back-home />

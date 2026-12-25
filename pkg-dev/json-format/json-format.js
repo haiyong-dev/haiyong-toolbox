@@ -1,0 +1,2 @@
+const toolShare=require('../../utils/tool-share')
+Page(Object.assign({data:{input:'',result:'',error:''},setInput(e){this.setData({input:e.detail.value})},convert(e){try{this.setData({result:JSON.stringify(JSON.parse(this.data.input),null,Number(e.currentTarget.dataset.space)),error:''})}catch(err){this.setData({error:`格式错误：${err.message}`})}},copy(){wx.setClipboardData({data:this.data.result})}},toolShare('JSON格式化','/pkg-dev/json-format/json-format')))

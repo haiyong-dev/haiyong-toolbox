@@ -1,0 +1,235 @@
+.container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff5e6 0%, #ffe8d4 100%);
+    padding: 30rpx 32rpx;
+    padding-bottom: 60rpx;
+  }
+  
+  /* 头部 */
+  .header {
+    text-align: center;
+    margin-bottom: 50rpx;
+  }
+  .header-icon {
+    font-size: 80rpx;
+    margin-bottom: 16rpx;
+  }
+  .header-title {
+    font-size: 48rpx;
+    font-weight: 700;
+    color: #ff9733;
+    margin-bottom: 8rpx;
+  }
+  .header-desc {
+    font-size: 26rpx;
+    color: #c0a080;
+  }
+  
+  /* 食物卡片 */
+  .food-card {
+    background: white;
+    border-radius: 48rpx;
+    padding: 60rpx 32rpx;
+    text-align: center;
+    margin-bottom: 40rpx;
+    box-shadow: 0 16rpx 40rpx rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+  }
+  .food-card.shake {
+    animation: shake 0.2s ease-in-out 0s 2;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8rpx); }
+    75% { transform: translateX(8rpx); }
+  }
+  .food-icon {
+    font-size: 100rpx;
+    margin-bottom: 20rpx;
+  }
+  .food-name {
+    font-size: 56rpx;
+    font-weight: 700;
+    color: #ff9733;
+  }
+  .food-placeholder {
+    color: #ccc;
+  }
+  .placeholder-text {
+    font-size: 28rpx;
+    display: block;
+    margin-top: 16rpx;
+  }
+  
+  /* 按钮组 */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+    margin-bottom: 40rpx;
+  }
+  .btn-main {
+    background: linear-gradient(135deg, #ff9733, #ff7e5f);
+    border-radius: 60rpx;
+    padding: 28rpx;
+    text-align: center;
+    box-shadow: 0 8rpx 20rpx rgba(255, 151, 51, 0.3);
+    transition: all 0.1s ease;
+  }
+  .btn-main text {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: white;
+  }
+  .btn-main.rolling {
+    background: linear-gradient(135deg, #e04e2a, #c0392b);
+    transform: scale(0.98);
+  }
+  .btn-reset {
+    background: rgba(255,255,255,0.9);
+    border: 2rpx solid #ff9733;
+    border-radius: 60rpx;
+    padding: 20rpx;
+    text-align: center;
+  }
+  .btn-reset text {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #ff9733;
+  }
+  
+  /* 食物管理器 */
+  .food-manager {
+    background: white;
+    border-radius: 32rpx;
+    padding: 28rpx;
+    margin-bottom: 28rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+  }
+  .manager-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8rpx;
+    margin-bottom: 24rpx;
+    flex-wrap: wrap;
+  }
+  .manager-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #2d3436;
+  }
+  .manager-count {
+    font-size: 24rpx;
+    color: #b2bec3;
+    flex: 1;
+  }
+  .reset-default {
+    background: #f0f0f0;
+    padding: 8rpx 20rpx;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  /* 添加食物 */
+  .add-food {
+    display: flex;
+    gap: 16rpx;
+    margin-bottom: 28rpx;
+  }
+  .add-input {
+    flex: 1;
+    background: #f8f9fa;
+    border-radius: 40rpx;
+    padding: 20rpx 28rpx;
+    font-size: 28rpx;
+    border: 2rpx solid #eee;
+  }
+  .add-btn {
+    background: linear-gradient(135deg, #ff9733, #ff7e5f);
+    border-radius: 40rpx;
+    padding: 0 32rpx;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 28rpx;
+    font-weight: 500;
+  }
+  
+  /* 食物列表 */
+  .food-list {
+    max-height: 400rpx;
+    overflow-y: auto;
+  }
+  .food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #f0f0f0;
+  }
+  .food-item:last-child {
+    border-bottom: none;
+  }
+  .food-item-name {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    font-size: 28rpx;
+    color: #2d3436;
+  }
+  .food-item-icon {
+    font-size: 36rpx;
+  }
+  .food-item-del {
+    padding: 12rpx;
+    opacity: 0.5;
+  }
+  .empty-tip {
+    text-align: center;
+    padding: 40rpx;
+    color: #b2bec3;
+    font-size: 26rpx;
+  }
+  
+  /* 历史记录 */
+  .history-card {
+    background: white;
+    border-radius: 32rpx;
+    padding: 28rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+  }
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  .history-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2d3436;
+  }
+  .history-clear {
+    font-size: 24rpx;
+    color: #b2bec3;
+  }
+  .history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16rpx;
+  }
+  .history-item {
+    background: #f8f9fa;
+    padding: 8rpx 24rpx;
+    border-radius: 40rpx;
+    font-size: 26rpx;
+    color: #ff9733;
+  }
+  .footer-tip {
+    text-align: center;
+    padding: 30rpx 0 20rpx;
+    font-size: 24rpx;
+    color: #c0a080;
+  }
+  

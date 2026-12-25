@@ -1,0 +1,124 @@
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="title-section">
+    <text class="title">在线进制转换器</text>
+    <text class="subtitle">支持2-36进制相互转换</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="card">
+    <view class="card-title">输入设置</view>
+    
+    <!-- 快捷进制选择 -->
+    <view class="radio-group">
+      <view class="radio-item {{inputType === '2' ? 'active' : ''}}" bindtap="setInputType" data-type="2">
+        <text>二进制</text>
+      </view>
+      <view class="radio-item {{inputType === '8' ? 'active' : ''}}" bindtap="setInputType" data-type="8">
+        <text>八进制</text>
+      </view>
+      <view class="radio-item {{inputType === '10' ? 'active' : ''}}" bindtap="setInputType" data-type="10">
+        <text>十进制</text>
+      </view>
+      <view class="radio-item {{inputType === '16' ? 'active' : ''}}" bindtap="setInputType" data-type="16">
+        <text>十六进制</text>
+      </view>
+    </view>
+
+    <!-- 完整进制选择 -->
+    <view class="select-row">
+      <text class="select-label">输入进制</text>
+      <picker mode="selector" range="{{baseOptions}}" value="{{inputBaseIndex}}" bindchange="onInputBaseChange">
+        <view class="picker">
+          {{baseOptions[inputBaseIndex]}} <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 输入框 -->
+    <view class="input-wrapper">
+      <text class="input-label">转换数字</text>
+      <textarea 
+        class="input-textarea" 
+        placeholder="在此输入待转换数字" 
+        bindinput="onInputChange"
+        value="{{inputValue}}"
+        maxlength="-1"
+        auto-height>
+      </textarea>
+    </view>
+  </view>
+
+  <!-- 输出区域 -->
+  <view class="card">
+    <view class="card-title">输出设置</view>
+
+    <!-- 快捷进制选择 -->
+    <view class="radio-group">
+      <view class="radio-item {{outputType === '2' ? 'active' : ''}}" bindtap="setOutputType" data-type="2">
+        <text>二进制</text>
+      </view>
+      <view class="radio-item {{outputType === '8' ? 'active' : ''}}" bindtap="setOutputType" data-type="8">
+        <text>八进制</text>
+      </view>
+      <view class="radio-item {{outputType === '10' ? 'active' : ''}}" bindtap="setOutputType" data-type="10">
+        <text>十进制</text>
+      </view>
+      <view class="radio-item {{outputType === '16' ? 'active' : ''}}" bindtap="setOutputType" data-type="16">
+        <text>十六进制</text>
+      </view>
+    </view>
+
+    <!-- 完整进制选择 -->
+    <view class="select-row">
+      <text class="select-label">输出进制</text>
+      <picker mode="selector" range="{{baseOptions}}" value="{{outputBaseIndex}}" bindchange="onOutputBaseChange">
+        <view class="picker">
+          {{baseOptions[outputBaseIndex]}} <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 输出框 -->
+    <view class="output-wrapper">
+      <text class="output-label">转换结果</text>
+      <view class="output-textarea" bindtap="copyResult">
+        <text class="{{outputValue ? '' : 'placeholder'}}">{{outputValue || '等待输入...'}}</text>
+      </view>
+      <view class="copy-tip" wx:if="{{outputValue}}">点击结果区域可复制</view>
+    </view>
+  </view>
+
+  <!-- 快速互换按钮 -->
+  <view class="swap-btn" bindtap="swapBases">
+    <text>🔄 互换输入输出进制</text>
+  </view>
+
+  <!-- 进制对照表（可折叠） -->
+  <view class="card">
+    <view class="card-title collapsible" bindtap="toggleTable">
+      <text>📖 常见进制对照表</text>
+      <text class="collapse-icon">{{showTable ? '▲' : '▼'}}</text>
+    </view>
+    <view class="table-content" wx:if="{{showTable}}">
+      <view class="table-row header">
+        <text class="col">十进制</text>
+        <text class="col">二进制</text>
+        <text class="col">八进制</text>
+        <text class="col">十六进制</text>
+      </view>
+      <view class="table-row" wx:for="{{conversionTable}}" wx:key="index">
+        <text class="col">{{item.dec}}</text>
+        <text class="col">{{item.bin}}</text>
+        <text class="col">{{item.oct}}</text>
+        <text class="col">{{item.hex}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text>海拥工具箱 · 进制转换器</text>
+  </view>
+</view>
+<back-home />

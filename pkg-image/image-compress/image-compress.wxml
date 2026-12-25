@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <view class="title">🗜️ 图片压缩</view>
+    <button class="btn" bindtap="choose">{{imagePath ? '重新选择图片' : '选择图片'}}</button>
+    <block wx:if="{{imagePath && !hasResult}}">
+      <view class="label">已选原图预览</view>
+      <image class="preview-img" src="{{imagePath}}" mode="widthFix" />
+    </block>
+    <view class="label">导出质量：{{quality}}%</view>
+    <slider min="20" max="95" value="{{quality}}" show-value bindchange="setQuality" />
+    <input class="input" type="number" value="{{maxWidth}}" placeholder="最大宽度(px)" bindinput="setMaxWidth" />
+    <button class="btn secondary" bindtap="generate">生成压缩图</button>
+    <view class="result">{{infoText}}</view>
+    <image wx:if="{{hasResult}}" class="preview-img" src="{{resultPath}}" mode="widthFix" />
+    <button class="btn" bindtap="save">保存到相册</button>
+  </view>
+  <canvas class="canvas-box" canvas-id="imgCanvas" style="width:{{canvasWidth}}px;height:{{canvasHeight}}px"></canvas>
+</view>
+<back-home />

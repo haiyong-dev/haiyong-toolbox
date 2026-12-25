@@ -1,0 +1,2 @@
+<view class="container"><view class="card"><view class="title">⚖️ BMI 计算</view><input class="input" type="digit" placeholder="身高（厘米）" bindinput="setHeight"/><input class="input" type="digit" placeholder="体重（千克）" bindinput="setWeight"/><view class="result">{{result}}</view></view></view>
+<back-home />

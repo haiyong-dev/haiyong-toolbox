@@ -1,0 +1,208 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24rpx;
+  padding-bottom: 60rpx;
+}
+
+/* 标题区域 */
+.title-section {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding: 20rpx 0;
+}
+
+.title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #006AAD;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 卡片 */
+.card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  padding-bottom: 24rpx;
+  margin-bottom: 24rpx;
+  border-bottom: 2rpx solid #eee;
+}
+
+.card-title.collapsible {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.collapse-icon {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 快捷进制选择 */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.radio-item {
+  flex: 1;
+  min-width: 140rpx;
+  text-align: center;
+  padding: 16rpx 0;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.radio-item.active {
+  background-color: #006AAD;
+  color: #fff;
+}
+
+/* 下拉选择 */
+.select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  padding: 16rpx 0;
+  border-top: 2rpx solid #f0f0f0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.select-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker {
+  font-size: 28rpx;
+  color: #006AAD;
+  padding: 12rpx 24rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.arrow {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+}
+
+/* 输入输出区域 */
+.input-wrapper, .output-wrapper {
+  margin-top: 10rpx;
+}
+
+.input-label, .output-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.input-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-family: monospace;
+  box-sizing: border-box;
+  border: 2rpx solid #e5e5e5;
+}
+
+.output-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx;
+  background-color: #f0f8ff;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-family: monospace;
+  font-weight: bold;
+  color: #006AAD;
+  word-break: break-all;
+  border: 2rpx solid #c5e2f2;
+  box-sizing: border-box;
+}
+
+.output-textarea .placeholder {
+  color: #ccc;
+  font-weight: normal;
+}
+
+.copy-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 16rpx;
+}
+
+/* 互换按钮 */
+.swap-btn {
+  text-align: center;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #006AAD, #0088cc);
+  border-radius: 60rpx;
+  margin-bottom: 30rpx;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(0,106,173,0.3);
+}
+
+/* 对照表 */
+.table-content {
+  margin-top: 20rpx;
+}
+
+.table-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.table-row.header {
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  font-weight: bold;
+  color: #006AAD;
+}
+
+.col {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  font-family: monospace;
+}
+
+/* 底部提示 */
+.footer-tip {
+  text-align: center;
+  padding: 30rpx 0 20rpx;
+  font-size: 24rpx;
+  color: #bbb;
+}

@@ -1,0 +1,3 @@
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=fmt(new Date())
+const toolShare=require('../../utils/tool-share')
+Page(Object.assign({data:{birthday:'2000-01-01',today,age:0,days:0},onLoad(){this.calc()},setBirthday(e){this.setData({birthday:e.detail.value},()=>this.calc())},calc(){const b=new Date(this.data.birthday),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;this.setData({age,days:Math.floor((n-b)/86400000)})}},toolShare('年龄计算','/pkg-calc/age-calc/age-calc')))

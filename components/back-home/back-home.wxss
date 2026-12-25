@@ -1,0 +1,30 @@
+.back-home-pill {
+  position: fixed;
+  right: 28rpx;
+  bottom: calc(36rpx + env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 26rpx;
+  border-radius: 999rpx;
+  background: rgba(22, 22, 34, 0.92);
+  color: #C4F320;
+  font-size: 24rpx;
+  font-weight: 800;
+  box-shadow: 0 10rpx 26rpx rgba(22, 22, 34, 0.28);
+  border: 2rpx solid rgba(196, 243, 32, 0.35);
+}
+
+.back-home-pill:active {
+  transform: scale(0.94);
+}
+
+.bh-icon {
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.bh-text {
+  line-height: 1;
+}

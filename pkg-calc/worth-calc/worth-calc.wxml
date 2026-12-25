@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="title">💰 身价计算器</view>
+    <view class="label">当前年龄（岁）</view>
+    <input class="input" type="number" value="{{age}}" data-key="age" bindinput="onInput" placeholder="如 26" />
+    <view class="label">月均收入（元）</view>
+    <input class="input" type="digit" value="{{monthlyIncome}}" data-key="monthlyIncome" bindinput="onInput" placeholder="如 12000" />
+    <view class="label">当前存款/净资产（万元）</view>
+    <input class="input" type="digit" value="{{savings}}" data-key="savings" bindinput="onInput" placeholder="如 10" />
+    <view class="label">专业技能系数</view>
+    <picker range="{{skillOptions}}" value="{{skillLevel}}" data-key="skillLevel" bindchange="onPicker">
+      <view class="picker">{{skillOptions[skillLevel]}}</view>
+    </picker>
+    <view class="label">健康精力系数</view>
+    <picker range="{{healthOptions}}" value="{{healthLevel}}" data-key="healthLevel" bindchange="onPicker">
+      <view class="picker">{{healthOptions[healthLevel]}}</view>
+    </picker>
+    <button class="btn" bindtap="calc">立即评估身价</button>
+    <view class="result" wx:if="{{result}}">{{result}}</view>
+    <button class="btn secondary" wx:if="{{result}}" bindtap="copy">复制炫耀文案</button>
+  </view>
+</view>
+<back-home />
