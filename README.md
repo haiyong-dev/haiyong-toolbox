@@ -23,14 +23,14 @@
     <td align="center"><b>我的</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/preview/home.jpg" alt="首页总览" width="230" /></td>
-    <td align="center"><img src="docs/preview/photo-tree.jpg" alt="照片圣诞树" width="230" /></td>
-    <td align="center"><img src="docs/preview/profile.jpg" alt="我的" width="230" /></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/haiyong-toolbox/main/docs/preview/home.jpg" target="_blank"><img src="docs/preview/home.jpg" alt="首页总览" width="230" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/haiyong-toolbox/main/docs/preview/photo-tree.jpg" target="_blank"><img src="docs/preview/photo-tree.jpg" alt="照片圣诞树" width="230" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/haiyong-toolbox/main/docs/preview/profile.jpg" target="_blank"><img src="docs/preview/profile.jpg" alt="我的" width="230" /></a></td>
   </tr>
 </table>
 
 <p>微信扫一扫，立即体验「海拥工具箱」微信小程序：</p>
-<img src="docs/preview/qrcode.png" alt="海拥工具箱微信小程序码" width="180" />
+<a href="https://raw.githubusercontent.com/haiyong-dev/haiyong-toolbox/main/docs/preview/qrcode.png" target="_blank"><img src="docs/preview/qrcode.png" alt="海拥工具箱微信小程序码" width="90" /></a>
 
 </div>
 
