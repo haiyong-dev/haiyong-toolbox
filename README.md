@@ -12,6 +12,30 @@
 
 ---
 
+## 📸 微信小程序预览
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center"><b>首页总览</b></td>
+    <td align="center"><b>照片圣诞树</b></td>
+    <td align="center"><b>图片加水印</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/preview/home.png" alt="首页总览" width="230" /></td>
+    <td align="center"><img src="docs/preview/photo-tree.jpg" alt="照片圣诞树" width="230" /></td>
+    <td align="center"><img src="docs/preview/watermark.png" alt="图片加水印" width="230" /></td>
+  </tr>
+</table>
+
+<p>微信扫一扫，立即体验「海拥工具箱」微信小程序：</p>
+<img src="docs/preview/qrcode.png" alt="海拥工具箱微信小程序码" width="180" />
+
+</div>
+
+---
+
 ## ✨ 项目亮点
 
 - **零重型框架依赖**：纯原生微信小程序（WXML + WXSS + JS），开启 `lazyCodeLoading: requiredComponents` 按需注入与 **4 大分包加载**，主包极轻、启动秒开。

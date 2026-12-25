@@ -6,6 +6,10 @@
       {
         "value": "server",
         "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
       }
     ],
     "include": []
