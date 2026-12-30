@@ -75,7 +75,7 @@
 
 ## 🔗 更多开源项目与站点
 
-- **🐟 [海拥摸鱼游乐场（moyu · 1.2k+ Star）](https://github.com/haiyong-dev/moyu)**：HTML5 摸鱼小游戏与 3D 网页源码合集
+- **🐟 [海拥摸鱼游乐场（moyu · 1.2k+ Star）](https://github.com/wanghao221/moyu)**：HTML5 摸鱼小游戏与 3D 网页源码合集
 - **🏠 海拥主页**：[https://haiyong.site/](https://haiyong.site/)
 - **🎮 海拥游戏大全**：[https://game.haiyong.site/](https://game.haiyong.site/)
 - **📝 海拥博客**：[https://blog.haiyong.site/](https://blog.haiyong.site/)
